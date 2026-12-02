@@ -888,6 +888,9 @@ dialog input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-
 .qf .ad-chip.on{background:var(--accent)}
 .qf-n{font-size:12px;opacity:.65;margin-left:2px;font-variant-numeric:tabular-nums}
 @media (max-width:700px){.bdgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Now Playing: three equal buttons in one row */
+.li .row.np-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px}
+.np-acts .btn{padding-left:6px;padding-right:6px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .hidden{display:none!important}
 .hb2{display:grid;grid-template-columns:minmax(0,150px) 1fr minmax(96px,auto);gap:10px;align-items:center;padding:6px 0;font-size:14px}
@@ -2166,7 +2169,7 @@ addEventListener('scroll', closeQuick, {passive:true});
 
 // ---------- swipe a row left for its actions, like Mail ----------
 function swipeWrap(kind, id, inner, extra=''){
-  const acts = kind==='play' ? [['plushour','+1h','green'],['session','Session','blue'],['finish','Finish','orange']]
+  const acts = kind==='play' ? [['plushour','+1h','green'],['session','Session','blue'],['finish','Finish','orange'],['edit','Edit','gray']]
     : kind==='rec' ? [['plushour','+1h','green'],['session','Session','blue']]
     : kind==='back' ? [['start','Start','blue'],['top','Top','gray'],['drop','Drop','red']]
     : [['ep','+1 ep','green'],['showedit','Update','blue']];
@@ -2367,13 +2370,31 @@ function wrapLines(ctx, text, maxW, maxLines){
   if(lines.length > maxLines){ lines.length = maxLines; lines[maxLines-1] = lines[maxLines-1].replace(/\s*\S*$/, '') + '…'; }
   return lines;
 }
+// a smooth, heavy blur of the cover for the image background: blurred small (three box-blur passes ≈ a gaussian), then scaled up
+function blurredCover(img, W, H){
+  const w = 120, h = Math.round(w*H/W), c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d', {willReadFrequently:true}); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  const r = Math.max(w/img.width, h/img.height); x.drawImage(img, (w - img.width*r)/2, (h - img.height*r)/2, img.width*r, img.height*r);
+  const d = x.getImageData(0, 0, w, h), px = d.data, R = 7; let a = Float32Array.from(px), b = new Float32Array(px.length);
+  const pass = (src, dst, horiz) => {
+    for(let y=0; y<h; y++) for(let xx=0; xx<w; xx++){
+      let s0 = 0, s1 = 0, s2 = 0;
+      for(let k=-R; k<=R; k++){ const X = horiz ? Math.min(w-1, Math.max(0, xx+k)) : xx, Y = horiz ? y : Math.min(h-1, Math.max(0, y+k)), i = (Y*w + X)*4; s0 += src[i]; s1 += src[i+1]; s2 += src[i+2]; }
+      const o = (y*w + xx)*4, n = 2*R + 1; dst[o] = s0/n; dst[o+1] = s1/n; dst[o+2] = s2/n; dst[o+3] = 255;
+    }
+  };
+  for(let i=0; i<3; i++){ pass(a, b, true); pass(b, a, false); }
+  for(let i=0; i<px.length; i++) px[i] = a[i];
+  x.putImageData(d, 0, 0);
+  return c;
+}
 async function reviewCanvas(g, withCover=true){
   const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
   const img = withCover ? await loadImg(g.cover) : null, t = tier(g.rating), accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#ff3b30';
   const TC = {t10:'#ffcc00', t9:'#34c759', t8:'#0a84ff', t7:'#30b0c7', t6:'#ff9500', t0:'#ff3b30'};
   const hue = TINTS[g.cover] ?? hueOf(baseTitle(g)), bg = x.createLinearGradient(0,0,W,H); bg.addColorStop(0, `hsl(${hue} 55% 42%)`); bg.addColorStop(1, `hsl(${(hue+40)%360} 50% 18%)`);
   x.fillStyle = bg; x.fillRect(0,0,W,H);   // colour background, so it never ends up plain black
-  if(img){ const s = document.createElement('canvas'); s.width = 18; s.height = 24; s.getContext('2d').drawImage(img, 0, 0, 18, 24); x.imageSmoothingEnabled = true; x.globalAlpha = .9; x.drawImage(s, -60, -60, W+120, H+120); x.globalAlpha = 1; }
+  if(img){ x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.globalAlpha = .95; x.drawImage(blurredCover(img, W, H), -40, -40, W+80, H+80); x.globalAlpha = 1; }
   const grd = x.createLinearGradient(0,0,0,H); grd.addColorStop(0,'rgba(0,0,0,.25)'); grd.addColorStop(.55,'rgba(0,0,0,.55)'); grd.addColorStop(1,'rgba(0,0,0,.85)'); x.fillStyle = grd; x.fillRect(0,0,W,H);
   const cw = 380, ch = 507, cx = (W-cw)/2, cy = 96;
   x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 50; x.shadowOffsetY = 20; x.fillStyle = '#333';
@@ -2640,7 +2661,7 @@ function renderDashboard(){
   const fanGames = [...(tens.length>=3?tens:rated.filter(g=>g.rating>=9))].sort((a,b)=>(b.year-a.year)||(b.rating-a.rating)).slice(0,5).reverse();
   const replays = done.filter(g=>g.replay).length;
   const nowRow = g => `<div class="li" style="--inset:93px">${cover(g,'md','',`data-open="${g.id}" style="cursor:pointer"`)}<div class="mid"><div class="title" data-open="${g.id}">${esc(g.title)}</div>${g.replay?`<div>${replayTag(g)}</div>`:''}${playBar(g)}${sinceLine(g)}
-    <div class="row"><button class="btn small primary" data-finish="${g.id}">Log finish</button><button class="btn small" data-plushour="${g.id}" title="Log an hour of play today">+1h</button><button class="btn small" data-session="${g.id}">+ Session</button><button class="btn small" data-edit="${g.id}">Update</button></div></div></div>`;
+    <div class="row np-acts"><button class="btn small" data-plushour="${g.id}" title="Log an hour of play today">+1h</button><button class="btn small" data-session="${g.id}">+ Session</button><button class="btn small primary" data-finish="${g.id}">Log finish</button></div></div></div>`;
   const recRow = g => `<div class="li" style="--inset:93px">${cover(g,'md','',`data-open="${g.id}" style="cursor:pointer"`)}<div class="mid"><div class="title" data-open="${g.id}">${esc(g.title)}</div><div class="meta">${fmtH(g.totalHours)}h total</div><div class="years">${yearChips(g)}</div>
     <div class="row"><button class="btn small tint" data-session="${g.id}">+ Session</button><button class="btn small" data-plushour="${g.id}" title="Log an hour of play today">+1h</button></div></div></div>`;
   $('#view-dashboard').innerHTML = `

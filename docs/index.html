@@ -109,8 +109,7 @@ h2{font-size:17px;font-weight:700;margin:0 0 2px;letter-spacing:-.3px}
 .wrapbtn{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:8px 16px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}
 .wrapbtn:hover{filter:brightness(1.05)}
 /* stat tiles with an app-icon style symbol */
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;grid-column:span 12}
-@media (max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;grid-column:span 12}
 .kpi{padding:15px 16px}
 .kpi .label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--c,var(--muted))}
 .ico{width:26px;height:26px;border-radius:7px;background:var(--c,var(--gray));display:grid;place-items:center;flex:none}
@@ -417,7 +416,6 @@ dialog::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(4px)}
   .grid{gap:22px 12px}
   .card{padding:14px 15px}
   .kpis{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  .kpis .kpi:last-child{grid-column:span 2}
   .kpi .value{font-size:34px}
   .gh h2{font-size:20px}
   .gh .sub{display:none}
@@ -779,6 +777,27 @@ nav .segi,.chips .segi{border-radius:999px;background:var(--bubble);box-shadow:i
 .ad-addval{border:1.5px dashed color-mix(in srgb,var(--muted) 60%,transparent);background:none;border-radius:14px;padding:12px 14px;width:100%;text-align:left;color:var(--accent);font-weight:600;font-size:15px;cursor:pointer}
 .ad-clear{border:0;background:none;color:var(--accent);font-size:12.5px;font-weight:600;text-transform:none;letter-spacing:0;margin-left:10px;cursor:pointer;padding:0}
 @media (max-width:700px){#editBody{padding:0 16px 16px}}
+/* ---------- game window: grouped cards with small labels, like the Add and Edit screens ---------- */
+#detBody{padding-bottom:26px}
+#detBody section,#detBody .dsec{padding:0 22px;margin-top:20px;border:0}
+.dh{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;margin:0 2px 8px;display:flex;align-items:baseline;gap:8px}
+.dh .sub{font-size:12.5px;text-transform:none;letter-spacing:0;font-weight:500}
+.dh .lnk{margin-left:auto;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--accent);background:none;border:0;cursor:pointer;padding:0}
+.dcard{padding:14px}
+.dcard:has(> .dinfo),.dcard:has(> .dlist){padding:2px 14px}
+.dinfo{display:block}
+.dinfo div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:.5px solid var(--sep);font-size:15px}
+.dinfo div:nth-last-child(-n+2){border-bottom:.5px solid var(--sep)}
+.dinfo div:last-child{border-bottom:0}
+.dlist>div{padding:12px 0;font-size:15px}
+.dcard .dj,.dcard .run{background:var(--surface)}
+.dcard .dj{margin-top:12px}
+.dstrip{margin:2px 22px 0;background:var(--surface-2);border-radius:16px;border-bottom:0;padding:12px 4px}
+.dactlist .ad-card{padding:0 14px}
+.dactlist button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:14px 0;font-size:15.5px;font-weight:500;color:var(--accent);text-align:left;cursor:pointer;border-top:.5px solid var(--sep)}
+.dactlist button:first-child{border-top:0}
+.dactlist .del{color:var(--red)}
+@media (max-width:700px){#detBody section,#detBody .dsec{padding:0 16px}.dstrip{margin:2px 16px 0}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .hidden{display:none!important}
 .hb2{display:grid;grid-template-columns:minmax(0,150px) 1fr minmax(96px,auto);gap:10px;align-items:center;padding:6px 0;font-size:14px}
@@ -823,7 +842,7 @@ nav .segi,.chips .segi{border-radius:999px;background:var(--bubble);box-shadow:i
       <div class="swatches" id="swatches"></div>
       <hr>
       <p id="saveNote">Everything is saved automatically in this browser.</p>
-      <p style="opacity:.7">Version 2026-12-02 13:12</p>
+      <p style="opacity:.7">Version 2026-12-02 13:21</p>
     </div>
   </details>
   <input type="file" id="fileImport" accept=".json,application/json" class="hidden">
@@ -2180,6 +2199,8 @@ function renderDashboard(){
   $('#view-dashboard').innerHTML = `
   <div class="page-head"><h1>Home</h1><div class="spacer"></div>${yearSeg(years, sel)}</div>
   <div class="grid">
+    ${playing.length ? sect(groups.length?7:12, 'Now Playing', 'What you\'re working through', playing.map(nowRow).join(''), {flush:true}) : ''}
+    ${groups.length ? sect(playing.length?5:12, 'Recurring Games', 'Hours count per year', groups.map(recRow).join(''), {flush:true}) : ''}
     <div class="hero">
       <div style="min-width:0">
         <h1><span class="n">${done.length}</span> games cleared, <span class="n">${fmtH(hours)}</span> hours played${sel==='all'?'':' in '+sel}.</h1>
@@ -2191,13 +2212,10 @@ function renderDashboard(){
     <div class="kpis">
       ${kpi('green','flag','Games finished', done.length, `${label}${replays?` · ${replays} replay${replays>1?'s':''}`:''}`)}
       ${kpi('orange','clock','Hours played', `${fmtH(hours)}<small>h</small>`, `≈ ${Math.round(hours/24)} full days${recHours?` · ${fmtH(recHours)}h recurring`:''}`)}
-      ${kpi('purple','star','Average rating', `${fmt1(avg)}<small>/10</small>`, `${rated.length} rated games`)}
-      ${kpi('yellow','trophy','Perfect 10s', tens.length, `${rated.length?Math.round(tens.length/rated.length*100):0}% of rated games`)}
       ${kpi('blue','stack','Backlog', backlog.length, `≈ ${fmtH(sum(backlog.map(g=>est(g)||0)))}h to clear`)}
+      ${kpi('yellow','trophy','Perfect 10s', tens.length, `${rated.length?Math.round(tens.length/rated.length*100):0}% of rated games`)}
     </div>
     ${goalsCard(sel==='all' ? THIS_YEAR : +sel, D)}
-    ${playing.length ? sect(groups.length?7:12, 'Now Playing', 'What you\'re working through', playing.map(nowRow).join(''), {flush:true}) : ''}
-    ${groups.length ? sect(playing.length?5:12, 'Recurring Games', 'Hours count per year', groups.map(recRow).join(''), {flush:true}) : ''}
     ${activityCard()}
     ${soonCard()}
     ${sect(12, 'Up Next', 'Your play order · drag the covers to change it', next.length?`<div class="shelf" data-dnd>${next.map((g,i)=>`<div class="tile" draggable="true" data-id="${g.id}" data-open="${g.id}">${cover(g,'fill',`<span class="rankpin">${i+1}</span>`+(g.excitement!=null?`<span class="score t6" data-tip="Excitement ${fmt1(g.excitement)} / 10">${fmt1(g.excitement)}</span>`:''))}<div class="tt">${esc(g.title)}</div><div class="tm">${relInfo(g.release)?.future ? '⏳ '+esc(relInfo(g.release).short) : (g.platform?esc(g.platform)+' · ':'')+(est(g)?'~'+fmtH(est(g))+'h':'')}</div><button class="btn small" style="margin-top:7px" data-start="${g.id}">▶ Start</button></div>`).join('')}</div>`:'<div class="empty">Backlog is empty. Nice!</div>', {link:'<button class="lnk" data-act="pick">🎲 Pick for me</button><a href="#backlog" style="margin-left:16px">Full play order</a>'})}
@@ -2577,7 +2595,8 @@ function openDetail(id){
     + (quiet.length ? `<div class="sub" style="font-size:13px;margin-top:8px">Also: ${esc(quiet.join(', '))}.</div>` : '');
   const journal = j && j.text ? `<div class="dj"><b>From your journal</b><div class="dj-t clamp">${esc(j.text)}</div>${j.text.length>220 ? '<button class="linkbtn dj-more">Read more</button>' : ''}</div>` : '';
 
-  const sect = (title, body, link='') => `<section><div class="dh">${title}${link}</div>${body}</section>`;
+  // each section: a small label above a grouped card, like the Add and Edit screens
+  const sect = (title, body, link='') => `<section class="dsec"><div class="dh">${title}${link}</div><div class="ad-card dcard">${body}</div></section>`;
   const pbar = (p, c) => `<div class="dbar" style="--c:var(--${c})"><i data-bar="d-${g.id}" style="width:${Math.max(2, Math.min(100, p))}%"></i></div>`;
   const sesList = !ses.length ? '' : sect(`Sessions <span class="sub">${ses.length} logged · ${fmt1(sum(ses.map(s=>s.h)))}h</span>`,
       `<div class="dlist">${ses.slice(0,6).map(s=>`<div><span>${fmtDay(s.d)}</span><span><b>${fmtHM(s.h)}</b><button class="linkbtn x2" data-delsess="${s.id}" title="Remove this session" aria-label="Remove this session">✕</button></span></div>`).join('')}${ses.length>6?`<div class="sub">+ ${ses.length-6} earlier sessions</div>`:''}</div>`,
@@ -2632,7 +2651,7 @@ function openDetail(id){
     ['HowLongToBeat', `<a href="${hltbUrl(g)}" target="_blank" rel="noopener">${g.hltb!=null ? '~'+fmtH(g.hltb)+'h' : 'Look it up'} ↗</a>`]].filter(x=>x[1]);
   body += sect('Information', `<div class="dinfo">${info.map(([k,v])=>`<div><span>${k}</span><span>${v}</span></div>`).join('')}</div>`);
   const huntLink = trophyKind(g) && mode==='play' && !['Yes','No'].includes(g.platinum) ? [['data-dplat="'+(g.platinum==='Hunting' ? '' : 'Hunting')+'"', g.platinum==='Hunting' ? 'Stop the platinum hunt' : (trophyKind(g)==='plat' ? '🏆 Going for the platinum' : '🏅 Going for all achievements')]] : [];
-  const links = [...huntLink, ['data-dcover', '🖼 Change cover'], ['data-dreplay', '↺ Play again', mode==='done'], ['data-edit="'+g.id+'"', 'Edit everything', mode!=='done'], ['data-drop="'+g.id+'"', 'Drop', !['Dropped','Completed'].includes(st) && !rec]]
+  const links = [...huntLink, ['data-dcover', '🖼 Change cover'], ['data-dreplay', '↺ Play again', mode==='done'], ['data-edit="'+g.id+'"', 'Edit everything', mode!=='done'], ['data-drop="'+g.id+'"', '✕ Drop it', !['Dropped','Completed'].includes(st) && !rec]]
     .filter(l=>l[2]!==false).map(([a,l])=>`<button ${a}>${l}</button>`).join('');
 
   $('#detBody').innerHTML = `${g.cover ? `<div class="dglow" aria-hidden="true"><i style="background-image:url('${esc(g.cover)}')"></i></div>` : ''}
@@ -2641,7 +2660,8 @@ function openDetail(id){
       <div class="dacts">${main}${editBtn}</div></div></div>
     ${strip.length ? `<div class="dstrip">${strip.map(([k,v,f,tc])=>`<div class="${tc||''}"><div class="k">${k}</div><div class="v">${v}</div><div class="f">${f||''}</div></div>`).join('')}</div>` : ''}
     ${body}
-    <div class="dmore">${links}<button class="del" data-ddel>Delete</button></div>`;
+    <section class="dsec dactlist"><div class="ad-card">${mode==='done' ? '' : `<button data-edit="${g.id}">✎ Edit everything</button>`}${links.replace(/<button data-edit="[^"]*">Edit everything<\/button>/, '')}</div>
+      <div class="ad-card" style="margin-top:12px"><button class="del" data-ddel>🗑 Delete from my log</button></div></section>`;
   if(!$('#dlgDetail').open || $('#dlgDetail').classList.contains('closing')) $('#dlgDetail').showModal();
   if(!wasOpen){ $('#dlgDetail').scrollTop = 0; growIn($('#detBody')); }
 }

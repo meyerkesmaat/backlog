@@ -816,6 +816,83 @@ dialog input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-
 #showResults .poster{cursor:pointer}
 .yearrow{display:flex;margin-bottom:-8px}
 @media (max-width:700px){.ad-pad{padding:0 16px 16px}.yearrow{margin-bottom:-4px}}
+/* ---------- quick actions (long-press) ---------- */
+#qback{position:fixed;inset:0;z-index:240;display:none}#qback.show{display:block}
+.qmenu{position:fixed;z-index:250;left:0;top:0;min-width:220px;max-width:280px;padding:6px;border-radius:18px;--glass:color-mix(in srgb,var(--surface) 80%,transparent);background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);box-shadow:0 18px 50px rgba(0,0,0,.25),inset 0 0 0 .5px var(--glass-edge),inset 0 1px 0 var(--glass-hi);opacity:0;transform:scale(.92);transform-origin:top center;pointer-events:none;transition:opacity .15s,transform .25s var(--spring)}
+.qmenu.show{opacity:1;transform:none;pointer-events:auto}
+.qm-t{font-size:12.5px;font-weight:600;color:var(--muted);padding:8px 12px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qmenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 12px;border-radius:12px;font-size:15.5px;color:var(--text);cursor:pointer}
+.qmenu button:hover,.qmenu button:active{background:color-mix(in srgb,var(--text) 7%,transparent)}
+.tile,.cover,.li,.qrow,.sw,.poster{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* ---------- swipe rows ---------- */
+.sw{position:relative;overflow:hidden}
+.sw-acts{position:absolute;top:0;bottom:0;right:0;display:flex}
+.sw-b{border:0;color:#fff;background:var(--c);font-weight:700;font-size:14px;min-width:72px;padding:0 8px;cursor:pointer}
+.sw>:last-child{position:relative;z-index:1;background:var(--surface);touch-action:pan-y}
+.sw+.sw>.li::before{content:"";position:absolute;top:0;right:0;left:var(--inset,16px);border-top:.5px solid var(--sep)}
+.sw+.sw>.qrow::before{content:"";position:absolute;top:0;right:0;left:124px;border-top:.5px solid var(--sep)}
+@media (hover:hover) and (pointer:fine){.sw-acts{display:none}}
+/* ---------- search button, pull to sync, achievement toast ---------- */
+#btnSearch{width:40px;height:40px;color:var(--text);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-sh),inset 0 0 0 .5px var(--glass-edge),inset 0 1px 0 var(--glass-hi)}
+#btnSearch svg{width:19px;height:19px}
+#dlgFind{width:min(560px,94vw)}
+.ad-hit .score{margin-left:auto;flex:none}
+.ad-jic{width:44px;text-align:center;font-size:22px;flex:none}
+.ad-snip{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 58px);z-index:9;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--muted);opacity:0;pointer-events:none;transform:translate(-50%,0);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-sh),inset 0 0 0 .5px var(--glass-edge)}
+#ptr.ready{color:var(--accent)}
+#ptr.spin{opacity:1!important;animation:ptrSpin .8s linear infinite}
+@keyframes ptrSpin{from{transform:translate(-50%,40px) rotate(0)}to{transform:translate(-50%,40px) rotate(360deg)}}
+#badgeToast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);z-index:300;display:flex;align-items:center;gap:12px;padding:10px 20px 10px 10px;border-radius:999px;cursor:pointer;--glass:color-mix(in srgb,var(--surface) 82%,transparent);background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);box-shadow:0 14px 40px rgba(0,0,0,.25),inset 0 0 0 .5px var(--glass-edge),inset 0 1px 0 var(--glass-hi);transform:translate(-50%,-160%);transition:transform .55s var(--spring);white-space:nowrap}
+#badgeToast.show{transform:translate(-50%,0)}
+.bt-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--yellow) 85%,#fff),var(--orange))}
+#badgeToast small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+#badgeToast b{font-size:16px}
+.confetti{position:fixed;z-index:299;width:9px;height:9px;border-radius:2px;pointer-events:none}
+/* ---------- achievements ---------- */
+.bdgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.bdg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:14px 10px;border-radius:16px;background:var(--surface-2)}
+.bdg-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:var(--fill2);margin-bottom:6px;filter:grayscale(1);opacity:.6}
+.bdg.got .bdg-ic{background:linear-gradient(135deg,color-mix(in srgb,var(--yellow) 85%,#fff),var(--orange));filter:none;opacity:1;box-shadow:0 6px 16px color-mix(in srgb,var(--orange) 35%,transparent)}
+.bdg b{font-size:14px}.bdg small{font-size:12px;color:var(--muted);line-height:1.3}
+.bdg-when{font-size:11.5px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.bdg.got .bdg-when{color:var(--green);font-weight:600}
+.bdg-bar{width:80%;height:5px;border-radius:3px;background:var(--fill2);overflow:hidden;margin-top:6px}.bdg-bar i{display:block;height:100%;background:var(--accent)}
+/* ---------- the game window takes on the cover's colour ---------- */
+#dlgDetail.tinted{--accent:hsl(var(--tint-h) 62% var(--tint-l,45%))}
+:root:not([data-theme="light"]) #dlgDetail.tinted{--accent:hsl(var(--tint-h) 70% 60%)}
+#dlgDetail.tinted .dstrip{background:color-mix(in srgb,hsl(var(--tint-h) 60% 50%) 10%,var(--surface-2))}
+#dlgDetail.tinted .ad-card{background:color-mix(in srgb,hsl(var(--tint-h) 60% 50%) 6%,var(--surface-2))}
+/* ---------- session calendar ---------- */
+.cal{max-width:640px}
+.cal-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.cal-head b{font-size:16px}.cal-head .sub{flex:1;font-size:13px}
+.cal-head .icon-btn{width:32px;height:32px;font-size:17px;font-weight:700}
+.cal-head .icon-btn:disabled{opacity:.35;cursor:default}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal-w{margin-bottom:5px}.cal-w span{font-size:11px;color:var(--muted);text-align:center;font-weight:600}
+.cal-d{position:relative;aspect-ratio:1;border-radius:10px;background:var(--surface-2);overflow:hidden}
+.cal-d.empty{background:none}
+.cal-d.has{cursor:pointer}
+.cal-c{position:absolute;inset:0;background:center/cover}
+.cal-d.has::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.65))}
+.cal-n{position:absolute;top:4px;left:6px;font-size:11.5px;font-weight:700;color:var(--muted);z-index:1}
+.cal-d.has .cal-n{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.cal-h{position:absolute;bottom:4px;left:0;right:0;text-align:center;font:700 11px/1 var(--round);color:#fff;z-index:1}
+.cal-d.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.cal-d.has.today::before{content:"";position:absolute;inset:0;z-index:2;border-radius:10px;box-shadow:inset 0 0 0 2px var(--accent)}
+/* ---------- friendly empty states ---------- */
+.es{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 18px;gap:4px}
+.es-ic{font-size:44px;line-height:1;margin-bottom:8px}
+.es b{font-size:17px}
+.es p{margin:0;color:var(--muted);font-size:14px;max-width:340px}
+.es-b{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+/* ---------- Library quick filters ---------- */
+.qf{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.qf::-webkit-scrollbar{display:none}
+.qf .ad-chip{flex:none;background:var(--surface);box-shadow:var(--sh)}
+.qf .ad-chip.on{background:var(--accent)}
+.qf-n{font-size:12px;opacity:.65;margin-left:2px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.bdgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .hidden{display:none!important}
 .hb2{display:grid;grid-template-columns:minmax(0,150px) 1fr minmax(96px,auto);gap:10px;align-items:center;padding:6px 0;font-size:14px}
@@ -839,12 +916,14 @@ dialog input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-
   </nav>
   <div class="spacer sm-only"></div>
   <button class="btn primary" id="btnLog">+ Log a game</button>
+  <button class="icon-btn" id="btnSearch" title="Search (/)" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
   <details class="menu" id="dataMenu">
     <summary class="icon-btn" title="More" aria-label="More"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></summary>
     <div class="menu-pop">
       <button data-act="journal">✎ Journal</button>
       <button data-act="pick">🎲 What should I play?</button>
       <button data-act="goals">🎯 Yearly goals</button>
+      <button data-act="badges">🏅 Achievements</button>
       <button data-act="platforms">🎮 Fill in platforms</button>
       <hr>
       <button data-act="sync">☁ Sync between devices…</button>
@@ -860,7 +939,7 @@ dialog input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-
       <div class="swatches" id="swatches"></div>
       <hr>
       <p id="saveNote">Everything is saved automatically in this browser.</p>
-      <p style="opacity:.7">Version 2026-12-02 13:39</p>
+      <p style="opacity:.7">Version 2026-12-02 13:56</p>
     </div>
   </details>
   <input type="file" id="fileImport" accept=".json,application/json" class="hidden">
@@ -1022,6 +1101,11 @@ dialog input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-
   <div class="dlg-foot"><button type="button" class="btn primary ad-save" id="showSave">Save</button></div>
 </dialog>
 
+<dialog id="dlgFind" aria-label="Search">
+  <div class="ad-bar"><span style="width:36px"></span><div class="ed-title">Search</div><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+  <div class="ad-pad"><div class="ad-search"><span aria-hidden="true">🔍</span><input id="findQ" type="search" placeholder="Games, shows, journal…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div><div id="findRes"></div></div>
+</dialog>
+<div id="qback"></div><div id="qmenu" class="qmenu" role="menu"></div><div id="ptr" aria-hidden="true">↻</div><div id="badgeToast" role="status"></div>
 <div id="tip"></div>
 <div id="toast"></div>
 
@@ -1243,7 +1327,7 @@ function writeStore(){
   catch(e){ toast('Browser storage is full. Try using image links instead of uploads.'); }
 }
 function persist(){ db.games.forEach(normalizeGame); stampChanges(); writeStore(); scheduleSync(); }
-function save(msg, undo){ persist(); render(); if(msg) toast(msg, undo); }
+function save(msg, undo){ persist(); render(); if(msg) toast(msg, undo); checkBadges(); }
 // for Undo: put back a copy of everything from just before a delete or drop
 function undoTo(before, msg='Undone'){ return ()=>{ db = before; save(msg); if($('#dlgDetail').open && byId(detailId)) openDetail(detailId); }; }
 
@@ -2044,6 +2128,368 @@ async function refreshReleases(){
     persist(); if(changed && !document.querySelector('dialog[open]')) render();
   }catch(e){ /* offline: try again next time */ }
 }
+// ---------- quick actions: long-press (or right-click) a game or show ----------
+// runs a game action through the same click handler the buttons use
+function fakeClick(attr, id, extra={}){ const b = document.createElement('button'); b.dataset[attr] = id; Object.assign(b.dataset, extra); b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); }
+let lpTimer = null, lpFired = false, lpSwallow = 0;
+function quickActions(el, x, y){
+  const sid = el.closest('[data-showedit]')?.dataset.showedit, gid = el.closest('[data-open]')?.dataset.open || el.closest('.sw[data-id]')?.dataset.id;
+  let title, items;
+  if(sid && !gid){
+    const s = showById(sid); if(!s) return false; title = s.title; const w = watchedEps(s), t = totalEps(s);
+    items = [...(w<t ? [['▶ +1 episode', ()=>setProgress(s, w+1)], ['⏩ +5 episodes', ()=>setProgress(s, w+5)]] : []), ['✎ Update progress', ()=>openShow(s.id)]];
+  } else {
+    const g = byId(gid); if(!g) return false; title = g.title; const st = g.status;
+    const mid = st==='Playing' || g.recurring ? [['⏱ +1h today', ()=>fakeClick('plushour', g.id)], ['＋ Log a session', ()=>openSession(g.id)], ...(g.recurring ? [] : [['✓ Log finish', ()=>fakeClick('finish', g.id)]])]
+      : ['Backlog','Paused','Waiting for patch'].includes(st) ? [['▶ Start playing', ()=>fakeClick('start', g.id)], ...(st==='Backlog' ? [['⤒ Move to the top', ()=>fakeClick('top', g.id)]] : [])]
+      : st==='Completed' ? [...(g.rating!=null ? [['📤 Share as image', ()=>shareReview(g.id)]] : []), ['↺ Play again', ()=>replayGame(g.id)]] : [];
+    items = [['ⓘ Open', ()=>openDetail(g.id)], ...mid, ['✎ Edit', ()=>openEdit(g.id)]];
+  }
+  const m = $('#qmenu'); m._items = items;
+  m.innerHTML = `<div class="qm-t">${esc(title)}</div>${items.map((it,i)=>`<button type="button" data-qi="${i}">${it[0]}</button>`).join('')}`;
+  m.classList.add('show'); $('#qback').classList.add('show');
+  const r = m.getBoundingClientRect();
+  m.style.left = Math.max(10, Math.min(innerWidth - r.width - 10, x - r.width/2)) + 'px';
+  m.style.top = Math.max(10, Math.min(innerHeight - r.height - 10, y + 14)) + 'px';
+  return true;
+}
+function closeQuick(){ $('#qmenu').classList.remove('show'); $('#qback').classList.remove('show'); }
+const lpTarget = t => !t.closest('button, a, input, select, textarea, dialog, .sw-acts') && t.closest('[data-open], [data-showedit], .sw[data-id]');
+document.addEventListener('touchstart', e=>{
+  clearTimeout(lpTimer); lpFired = false;
+  const el = e.touches.length===1 && lpTarget(e.target); if(!el) return;
+  const {clientX:x, clientY:y} = e.touches[0]; lpTimer = setTimeout(()=>{ lpFired = quickActions(el, x, y); if(lpFired) lpSwallow = Date.now(); }, 480);
+}, {passive:true});
+document.addEventListener('touchmove', ()=>clearTimeout(lpTimer), {passive:true});
+document.addEventListener('touchend', e=>{ clearTimeout(lpTimer); if(lpFired){ e.preventDefault(); lpFired = false; } });
+document.addEventListener('contextmenu', e=>{ const el = lpTarget(e.target); if(!el) return; e.preventDefault(); quickActions(el, e.clientX, e.clientY); });
+// the tap that ends a long-press must not also open the game
+document.addEventListener('click', e=>{ if(Date.now() - lpSwallow < 450 && !e.target.closest('#qmenu')){ e.stopPropagation(); e.preventDefault(); } }, true);
+$('#qmenu').addEventListener('click', e=>{ const b = e.target.closest('[data-qi]'); if(!b) return; const fn = $('#qmenu')._items?.[+b.dataset.qi]?.[1]; closeQuick(); fn?.(); });
+$('#qback').addEventListener('click', closeQuick);
+addEventListener('scroll', closeQuick, {passive:true});
+
+// ---------- swipe a row left for its actions, like Mail ----------
+function swipeWrap(kind, id, inner, extra=''){
+  const acts = kind==='play' ? [['plushour','+1h','green'],['session','Session','blue'],['finish','Finish','orange']]
+    : kind==='rec' ? [['plushour','+1h','green'],['session','Session','blue']]
+    : kind==='back' ? [['start','Start','blue'],['top','Top','gray'],['drop','Drop','red']]
+    : [['ep','+1 ep','green'],['showedit','Update','blue']];
+  return `<div class="sw" data-swid="${id}" ${extra}><div class="sw-acts">${acts.map(([a,l,c])=>`<button type="button" class="sw-b" style="--c:var(--${c})" data-${a}="${id}"${a==='ep' ? ' data-n="1"' : ''}>${l}</button>`).join('')}</div>${inner}</div>`;
+}
+{
+  let sw = null;
+  const shut = el => { const row = el.lastElementChild; row.style.transition = 'transform .3s var(--spring)'; row.style.transform = ''; el.classList.remove('open'); };
+  document.addEventListener('touchstart', e=>{
+    const el = e.target.closest('.sw');
+    document.querySelectorAll('.sw.open').forEach(o=>{ if(o!==el) shut(o); });
+    sw = null;
+    if(!el || e.touches.length>1 || e.target.closest('.sw-acts') || document.querySelector('dialog[open]')) return;
+    sw = {el, row:el.lastElementChild, w:el.firstElementChild.offsetWidth, x0:e.touches[0].clientX, y0:e.touches[0].clientY, base:el.classList.contains('open') ? -el.firstElementChild.offsetWidth : 0, mode:null, x:0};
+  }, {passive:true});
+  document.addEventListener('touchmove', e=>{
+    if(!sw) return; const dx = e.touches[0].clientX - sw.x0, dy = e.touches[0].clientY - sw.y0;
+    if(!sw.mode){ if(Math.abs(dx)<8 && Math.abs(dy)<8) return; sw.mode = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; if(sw.mode==='x'){ sw.row.style.transition = 'none'; clearTimeout(lpTimer); } }
+    if(sw.mode!=='x') return;
+    e.preventDefault();
+    let x = Math.min(0, sw.base + dx); if(x < -sw.w) x = -sw.w + (x + sw.w)/3;   // a little rubber band past the buttons
+    sw.x = x; sw.row.style.transform = `translateX(${x}px)`;
+  }, {passive:false});
+  document.addEventListener('touchend', ()=>{
+    if(!sw || sw.mode!=='x'){ sw = null; return; }
+    const open = sw.x < -sw.w/2;
+    sw.row.style.transition = 'transform .3s var(--spring)'; sw.row.style.transform = open ? `translateX(${-sw.w}px)` : '';
+    sw.el.classList.toggle('open', open); sw = null;
+  });
+}
+
+// ---------- one search for everything: games, shows, journal ----------
+function openFind(){ $('#findQ').value = ''; drawFind(); $('#dlgFind').showModal(); $('#findQ').focus(); }
+function drawFind(){
+  const raw = $('#findQ').value.trim(), q = norm(raw), box = $('#findRes');
+  if(q.length<2){ box.innerHTML = '<p class="sub ad-tip">Search your games, shows and journal.</p>'; return; }
+  const gs = db.games.filter(g=>norm(g.title+' '+(g.platform||'')+' '+(g.genre||'')).includes(q)).slice(0,12);
+  const ss = db.shows.filter(s=>norm(s.title).includes(q)).slice(0,6);
+  const js = db.journal.filter(j=>norm(j.game+' '+j.text).includes(q)).slice(0,6);
+  box.innerHTML = (gs.length ? `<div class="ad-lbl">Games</div>${gs.map(g=>`<button type="button" class="ad-hit" data-fgame="${g.id}">${cover(g,'sm')}<span style="flex:1;min-width:0"><b>${esc(g.title)}</b><small>${esc([g.status, yearSpan(g), g.platform].filter(Boolean).join(' · '))}</small></span>${g.rating!=null ? score(g.rating) : ''}</button>`).join('')}` : '')
+    + (ss.length ? `<div class="ad-lbl">Shows</div>${ss.map(s=>`<button type="button" class="ad-hit" data-fshow="${s.id}">${showPoster(s,44)}<span><b>${esc(s.title)}</b><small>${esc(s.status)}</small></span></button>`).join('')}` : '')
+    + (js.length ? `<div class="ad-lbl">Journal</div>${js.map(j=>`<button type="button" class="ad-hit" data-fjournal="${j.id}"><span class="ad-jic">✍️</span><span style="min-width:0"><b>${esc(j.game)}</b><small class="ad-snip">${esc(j.text)}</small></span></button>`).join('')}` : '')
+    + (gs.length || ss.length || js.length ? '' : '<p class="sub ad-tip">Nothing in your log matches.</p>')
+    + `<button type="button" class="ad-plain" data-fadd>+ Add “${esc(raw)}” as a new game</button>`;
+}
+$('#findQ').addEventListener('input', drawFind);
+$('#findQ').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#findRes .ad-hit')?.click(); } });
+$('#findRes').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return; const d = b.dataset;
+  $('#dlgFind').close();
+  if(d.fgame) setTimeout(()=>openDetail(d.fgame), 200);
+  else if(d.fshow) setTimeout(()=>openShow(d.fshow), 200);
+  else if(d.fjournal){ location.hash = '#journal'; setTimeout(()=>openJournal(d.fjournal), 250); }
+  else if(d.fadd!==undefined){ const q = $('#findQ').value.trim(); setTimeout(()=>{ openAdd(); $('#addQ').value = q; AD.q = q; addSearch(); }, 200); }
+});
+$('#btnSearch').onclick = openFind;
+document.addEventListener('keydown', e=>{
+  if(document.querySelector('dialog[open]') || e.target.closest?.('input, textarea, select')) return;
+  if(e.key==='/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==='k')){ e.preventDefault(); openFind(); }
+});
+
+// ---------- pull down on a page to sync (phone) ----------
+{
+  let p = null; const ind = $('#ptr');
+  const reset = () => { ind.style.opacity = 0; ind.style.transform = ''; ind.classList.remove('ready'); };
+  document.addEventListener('touchstart', e=>{
+    p = null;
+    if(document.querySelector('dialog[open]') || scrollY>2 || e.touches.length>1 || e.target.closest('.sw, #qmenu')) return;
+    p = {y0:e.touches[0].clientY, dy:0};
+  }, {passive:true});
+  document.addEventListener('touchmove', e=>{
+    if(!p) return; p.dy = e.touches[0].clientY - p.y0;
+    if(p.dy<=0 || scrollY>2){ reset(); return; }
+    ind.style.opacity = Math.min(1, p.dy/90); ind.style.transform = `translate(-50%, ${Math.min(p.dy*.55, 64)}px) rotate(${p.dy*3}deg)`;
+    ind.classList.toggle('ready', p.dy>=90);
+  }, {passive:true});
+  document.addEventListener('touchend', async ()=>{
+    if(!p) return; const go = p.dy>=90; p = null;
+    if(!go){ reset(); return; }
+    ind.classList.add('spin');
+    if(syncCfg().token) await syncNow(false); else toast('Sync isn\'t set up yet: ••• → Sync between devices');
+    ind.classList.remove('spin'); reset();
+  });
+}
+
+
+// ---------- achievements: badges you unlock from your own log ----------
+const BADGES = [
+  {id:'first',   ic:'🎮', t:'Player one',        d:'Log your first game',                   n:D=>D.games,     of:1},
+  {id:'fin10',   ic:'🏁', t:'Finisher',          d:'Finish 10 games',                       n:D=>D.done,      of:10},
+  {id:'fin25',   ic:'🎖️', t:'Completionist',     d:'Finish 25 games',                       n:D=>D.done,      of:25},
+  {id:'fin50',   ic:'👑', t:'Legend',            d:'Finish 50 games',                       n:D=>D.done,      of:50},
+  {id:'ten',     ic:'💯', t:'Perfect score',     d:'Rate a game 10 out of 10',              n:D=>D.tens,      of:1},
+  {id:'tens5',   ic:'🏛️', t:'Hall of famer',     d:'Rate five games 10 out of 10',          n:D=>D.tens,      of:5},
+  {id:'marathon',ic:'🏃', t:'Marathon',          d:'Play 6 hours in one day',               n:D=>D.maxDay,    of:6,    h:true},
+  {id:'streak',  ic:'🔥', t:'On a roll',         d:'Play 7 days in a row',                  n:D=>D.streak,    of:7},
+  {id:'hat',     ic:'🎩', t:'Hat trick',         d:'Finish 3 games in one month',           n:D=>D.maxMonth,  of:3},
+  {id:'quick',   ic:'⚡', t:'Speedrunner',       d:'Finish a game in under 5 hours',        n:D=>D.quick,     of:1},
+  {id:'long',    ic:'🐢', t:'The long haul',     d:'Put 100 hours into one game',           n:D=>D.maxGame,   of:100,  h:true},
+  {id:'h1000',   ic:'⏳', t:'A thousand hours',  d:'Play 1,000 hours in total',             n:D=>D.hours,     of:1000, h:true},
+  {id:'plat1',   ic:'🏆', t:'Platinum hunter',   d:'Earn a platinum trophy',                n:D=>D.plats,     of:1},
+  {id:'plat5',   ic:'🗄️', t:'Trophy cabinet',    d:'Earn 5 platinum trophies',              n:D=>D.plats,     of:5},
+  {id:'plats',   ic:'🕹️', t:'Variety pack',      d:'Play on 3 different platforms',         n:D=>D.platforms, of:3},
+  {id:'genres',  ic:'🧭', t:'Genre explorer',    d:'Finish games in 5 different genres',    n:D=>D.genres,    of:5},
+  {id:'replay',  ic:'↺',  t:'Second helping',    d:'Play a game again',                     n:D=>D.replays,   of:1},
+  {id:'hype',    ic:'🚀', t:'Better than hyped', d:'Rate a game 2 points above your hype',  n:D=>D.beatHype,  of:1},
+  {id:'journal', ic:'✍️', t:'Critic',            d:'Write 10 journal entries',              n:D=>D.journal,   of:10},
+  {id:'tv100',   ic:'📺', t:'Couch potato',      d:'Watch 100 hours of TV in a year',       n:D=>D.tvYear,    of:100,  h:true},
+  {id:'goal',    ic:'🎯', t:'Goal getter',       d:'Reach one of your yearly goals',        n:D=>D.goals,     of:1},
+];
+function badgeData(){
+  const logged = loggedGames(), done = logged.filter(g=>g.status==='Completed'), rated = logged.filter(g=>g.isEnd && g.rating!=null);
+  const days = sessionDays(), months = new Map();
+  db.games.forEach(g=>[g, ...(g.runs||[])].forEach(r=>{ if(r.status==='Completed' && r.finishedAt){ const m = r.finishedAt.slice(0,7); months.set(m, (months.get(m)||0)+1); } }));
+  const tvYears = new Map(); db.shows.forEach(s=>yearlyAll(s).forEach(r=>tvYears.set(r.year, (tvYears.get(r.year)||0) + r.hours)));
+  let goals = 0;
+  Object.entries(db.goals?.years||{}).forEach(([y,G])=>{ const inY = logged.filter(g=>g.year===+y); if((G.finish && inY.filter(g=>g.status==='Completed').length>=G.finish) || (G.hours && sum(inY.map(g=>g.hours||0))>=G.hours)) goals++; });
+  return {games:db.games.length, done:done.length, tens:rated.filter(g=>g.rating>=10).length,
+    maxDay:Math.max(0, ...[...days.values()].map(e=>e.h)), streak:streaks(days).best, maxMonth:Math.max(0, ...months.values()),
+    quick:done.filter(g=>!g.recurring && g.runHours>0 && g.runHours<5).length, maxGame:Math.max(0, ...db.games.map(g=>g.totalHours||0)),
+    hours:sum(logged.map(g=>g.hours||0)), plats:db.games.filter(hasPlat).length, platforms:new Set(logged.map(g=>g.platform).filter(Boolean)).size,
+    genres:new Set(done.map(g=>(g.genre||'').split(',')[0].trim()).filter(Boolean)).size, replays:db.games.filter(g=>g.replay || (g.runs||[]).length).length,
+    beatHype:rated.filter(g=>g.excitement!=null && g.rating - g.excitement >= 2).length, journal:db.journal.filter(j=>j.text).length,
+    tvYear:Math.max(0, ...tvYears.values()), goals};
+}
+function checkBadges(silent){
+  const D = badgeData(), first = !db.badges, have = {...(db.badges||{})}, fresh = [];
+  BADGES.forEach(b=>{ if(!have[b.id] && b.n(D) >= b.of){ have[b.id] = first ? 'before' : todayISO(); fresh.push(b); } });
+  if(first || fresh.length){ db.badges = have; writeStore(); scheduleSync(); }
+  if(!first && !silent && fresh.length) celebrate(fresh);
+}
+function celebrate(list){
+  const b = list[0], el = $('#badgeToast');
+  el.innerHTML = `<span class="bt-ic">${b.ic}</span><span><small>Achievement unlocked${list.length>1 ? ` · +${list.length-1} more` : ''}</small><b>${esc(b.t)}</b></span>`;
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  clearTimeout(el._h); el._h = setTimeout(()=>el.classList.remove('show'), 4200);
+  if(!RM.matches){
+    const r = el.getBoundingClientRect(), colors = ['var(--red)','var(--orange)','var(--yellow)','var(--green)','var(--blue)','var(--purple)'];
+    for(let i=0; i<22; i++){
+      const c = document.createElement('i'); c.className = 'confetti';
+      c.style.left = (r.left + r.width/2) + 'px'; c.style.top = (r.top + r.height/2) + 'px'; c.style.background = colors[i % colors.length];
+      const a = Math.random()*Math.PI*2, dist = 70 + Math.random()*110;
+      c.animate([{transform:'translate(-50%,-50%) scale(1)', opacity:1}, {transform:`translate(calc(-50% + ${Math.cos(a)*dist}px), calc(-50% + ${Math.sin(a)*dist + 60}px)) rotate(${Math.random()*540}deg) scale(.6)`, opacity:0}], {duration:900 + Math.random()*500, easing:'cubic-bezier(.2,.8,.3,1)', fill:'forwards'});
+      document.body.appendChild(c); setTimeout(()=>c.remove(), 1500);
+    }
+  }
+}
+$('#badgeToast').onclick = ()=>{ $('#badgeToast').classList.remove('show'); location.hash = '#stats'; setTimeout(()=>$('#achievements')?.scrollIntoView({behavior:'smooth', block:'start'}), 350); };
+function achievementsCard(){
+  const D = badgeData(), have = db.badges||{}, n = BADGES.filter(b=>have[b.id]).length;
+  const tiles = [...BADGES].sort((a,b)=>(!!have[b.id]) - (!!have[a.id])).map(b=>{
+    const got = have[b.id], cur = Math.min(b.n(D), b.of), f = v => b.h ? fmtH(v)+'h' : String(Math.floor(v));
+    return `<div class="bdg ${got ? 'got' : ''}"><span class="bdg-ic">${got ? b.ic : '🔒'}</span><b>${esc(b.t)}</b><small>${esc(b.d)}</small>
+      ${got ? `<span class="bdg-when">${got==='before' ? '✓ Unlocked' : fmtDay(got)}</span>` : `<span class="bdg-bar"><i style="width:${cur/b.of*100}%"></i></span><span class="bdg-when">${f(cur)} / ${f(b.of)}</span>`}</div>`;
+  }).join('');
+  return sect(12, 'Achievements', `${n} of ${BADGES.length} unlocked`, `<div class="bdgs">${tiles}</div>`).replace('<section class="sect', '<section id="achievements" class="sect');
+}
+
+// ---------- Home: on this day, and last week's recap ----------
+function onThisDayCard(){
+  const now = new Date(), md = isoOf(now).slice(5), y0 = now.getFullYear(), seen = new Map();
+  const add = (iso, rank, txt, g, extra='') => {
+    if(!iso || iso.slice(5)!==md || +iso.slice(0,4)>=y0) return;
+    const k = (g.id||g.title) + iso.slice(0,4), cur = seen.get(k); if(cur && cur.rank<=rank) return;
+    seen.set(k, {y:+iso.slice(0,4), rank, txt, g, extra});
+  };
+  db.games.forEach(g=>{
+    [...(g.runs||[]), g].forEach(r=>{ if(r.finishedAt) add(r.finishedAt, 1, r.status==='Dropped' ? 'You gave up on' : 'You finished', g, r.rating!=null && r.status!=='Dropped' ? `rated ${fmt1(r.rating)}` : ''); if(r.startedAt) add(r.startedAt, 3, 'You started', g); });
+    if(g.platinumAt) add(g.platinumAt, 0, 'You earned the platinum in', g);
+    (g.sessions||[]).forEach(s=>add(s.d, 4, `You played ${fmtHM(s.h)} of`, g));
+  });
+  db.journal.forEach(j=>{ if(j.date) add(j.date, 2, 'You wrote about', byId(j.gameId) || {title:j.game, id:''}); });
+  const ev = [...seen.values()].sort((a,b)=>b.y-a.y || a.rank-b.rank).slice(0,3);
+  if(!ev.length) return '';
+  const ago = y => { const n = y0-y; return n===1 ? 'A year ago' : `${n} years ago`; };
+  return sect(12, 'On This Day', now.toLocaleDateString('en-GB', {day:'numeric', month:'long'}), ev.map(e=>`<div class="li" style="--inset:73px">${e.g.id ? cover(e.g,'sm','',`data-open="${e.g.id}" style="cursor:pointer"`) : ''}<div class="mid"><div class="meta">${ago(e.y)} · ${e.y}</div><div>${esc(e.txt)} <b ${e.g.id ? `data-open="${e.g.id}" style="cursor:pointer"` : ''}>${esc(e.g.title)}</b>${e.extra ? ` <span class="sub">· ${esc(e.extra)}</span>` : ''}</div></div></div>`).join(''), {flush:true});
+}
+function weekRecapCard(){
+  const today = new Date(), monday = addDays(today, -((today.getDay()+6)%7)), lastMon = addDays(monday, -7), prevMon = addDays(monday, -14);
+  if(daysBetween(isoOf(monday), todayISO()) > 2) return '';   // shown Monday to Wednesday
+  const key = 'gamelog.recap.' + isoOf(lastMon); try{ if(localStorage.getItem(key)) return ''; }catch(e){}
+  const ses = allSessions(), inR = (a,b) => ses.filter(s=>s.d>=isoOf(a) && s.d<isoOf(b));
+  const lw = inR(lastMon, monday), pw = inR(prevMon, lastMon); if(!lw.length) return '';
+  const h = sum(lw.map(s=>s.h)), ph = sum(pw.map(s=>s.h)), days = new Set(lw.map(s=>s.d)).size;
+  const per = new Map(); lw.forEach(s=>per.set(s.g.id, (per.get(s.g.id)||0) + s.h));
+  const [tid, th] = [...per].sort((a,b)=>b[1]-a[1])[0], tg = byId(tid), diff = ph ? Math.round((h-ph)/ph*100) : null;
+  return sect(12, 'Last Week', `${fmtDay(isoOf(lastMon))} – ${fmtDay(isoOf(addDays(monday,-1)))}`, `
+    <div class="minis"><div><b>${fmt1(h)}h</b><span>played${diff!=null ? ` · <em style="color:var(--${diff>=0?'green':'orange'});font-style:normal">${diff>=0?'+':''}${diff}%</em> vs the week before` : ''}</span></div>
+      <div><b>${lw.length}</b><span>session${lw.length===1?'':'s'}</span></div><div><b>${days} / 7</b><span>days you played</span></div></div>
+    ${tg ? `<div class="li" style="--inset:73px;padding:12px 0 0">${cover(tg,'sm','',`data-open="${tg.id}" style="cursor:pointer"`)}<div class="mid"><div class="meta">Most played</div><div><b data-open="${tg.id}" style="cursor:pointer">${esc(tg.title)}</b> <span class="sub">· ${fmtHM(th)}</span></div></div></div>` : ''}`,
+    {link:`<button class="lnk" data-recapx="${key}">Hide</button>`});
+}
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-recapx]'); if(!b) return; try{ localStorage.setItem(b.dataset.recapx, '1'); }catch(err){} render(); });
+
+// ---------- share one finished game as an image ----------
+function wrapLines(ctx, text, maxW, maxLines){
+  const words = String(text).split(/\s+/), lines = []; let line = '';
+  for(const w of words){ const t = line ? line+' '+w : w; if(ctx.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; }
+  if(line) lines.push(line);
+  if(lines.length > maxLines){ lines.length = maxLines; lines[maxLines-1] = lines[maxLines-1].replace(/\s*\S*$/, '') + '…'; }
+  return lines;
+}
+async function reviewCanvas(g, withCover=true){
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const img = withCover ? await loadImg(g.cover) : null, t = tier(g.rating), accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#ff3b30';
+  const TC = {t10:'#ffcc00', t9:'#34c759', t8:'#0a84ff', t7:'#30b0c7', t6:'#ff9500', t0:'#ff3b30'};
+  x.fillStyle = '#111'; x.fillRect(0,0,W,H);
+  if(img){ const s = document.createElement('canvas'); s.width = 18; s.height = 24; s.getContext('2d').drawImage(img, 0, 0, 18, 24); x.imageSmoothingEnabled = true; x.globalAlpha = .9; x.drawImage(s, -60, -60, W+120, H+120); x.globalAlpha = 1; }
+  const grd = x.createLinearGradient(0,0,0,H); grd.addColorStop(0,'rgba(0,0,0,.25)'); grd.addColorStop(.55,'rgba(0,0,0,.55)'); grd.addColorStop(1,'rgba(0,0,0,.85)'); x.fillStyle = grd; x.fillRect(0,0,W,H);
+  const cw = 380, ch = 507, cx = (W-cw)/2, cy = 96;
+  x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 50; x.shadowOffsetY = 20; x.fillStyle = '#333';
+  x.beginPath(); x.roundRect ? x.roundRect(cx, cy, cw, ch, 28) : x.rect(cx, cy, cw, ch); x.fill(); x.restore();
+  if(img){ x.save(); x.beginPath(); x.roundRect ? x.roundRect(cx, cy, cw, ch, 28) : x.rect(cx, cy, cw, ch); x.clip(); const r = Math.max(cw/img.width, ch/img.height); x.drawImage(img, cx + (cw - img.width*r)/2, cy + (ch - img.height*r)/2, img.width*r, img.height*r); x.restore(); }
+  else { x.fillStyle = '#fff'; x.font = '800 120px -apple-system, system-ui, sans-serif'; x.textAlign = 'center'; x.fillText(initials(baseTitle(g)).replace(/&amp;/g,'&'), W/2, cy + ch/2 + 40); }
+  x.textAlign = 'center'; x.fillStyle = '#fff'; let y = cy + ch + 96;
+  x.font = '800 64px -apple-system, "SF Pro Display", system-ui, sans-serif';
+  wrapLines(x, g.title, W-160, 2).forEach(l=>{ x.fillText(l, W/2, y); y += 72; });
+  x.font = '500 34px -apple-system, system-ui, sans-serif'; x.fillStyle = 'rgba(255,255,255,.72)';
+  x.fillText([g.platform, yearSpan(g), g.totalHours ? fmtH(g.totalHours)+'h played' : ''].filter(Boolean).join('  ·  '), W/2, y); y += 70;
+  const label = `${fmt1(g.rating)}  ${t[2]}`; x.font = '800 54px ui-rounded, -apple-system, system-ui, sans-serif';
+  const pw = x.measureText(label).width + 90, px = (W-pw)/2; x.fillStyle = TC[t[1]] || accent; x.beginPath(); x.roundRect ? x.roundRect(px, y-54, pw, 84, 42) : x.rect(px, y-54, pw, 84); x.fill();
+  x.fillStyle = t[1]==='t10' ? '#1c1500' : '#fff'; x.fillText(label, W/2, y+6); y += 100;
+  if(g.notes){ x.font = 'italic 500 38px -apple-system, system-ui, sans-serif'; x.fillStyle = 'rgba(255,255,255,.92)'; wrapLines(x, `“${g.notes}”`, W-200, 3).forEach(l=>{ x.fillText(l, W/2, y); y += 50; }); }
+  x.font = '800 40px -apple-system, system-ui, sans-serif'; x.fillStyle = '#fff'; x.fillText('backlog', W/2 - 10, H - 64);
+  x.fillStyle = accent; x.beginPath(); x.arc(W/2 + x.measureText('backlog').width/2 - 2, H - 68, 7, 0, Math.PI*2); x.fill();
+  return c;
+}
+async function shareReview(id){
+  const g = byId(id); if(!g || g.rating==null) return;
+  toast('Making your image…');
+  const blobOf = async withCover => { try{ const c = await reviewCanvas(g, withCover); return await new Promise(res=>c.toBlob(res, 'image/png')); }catch(e){ return null; } };
+  const blob = (await blobOf(true)) || (await blobOf(false));
+  if(!blob){ toast('Couldn\'t make the image'); return; }
+  const name = `${g.title.replace(/[^\w]+/g,'-').toLowerCase()}-review.png`, url = URL.createObjectURL(blob), file = new File([blob], name, {type:'image/png'});
+  $('#dlgWrap h2').textContent = g.title;
+  $('#wrapImg').src = url; $('#wrapDl').href = url; $('#wrapDl').download = name;
+  const canShare = !!navigator.canShare?.({files:[file]});
+  $('#wrapShare').classList.toggle('hidden', !canShare);
+  $('#wrapShare').onclick = ()=>navigator.share({files:[file], title:g.title}).catch(()=>{});
+  $('#dlgWrap').showModal();
+}
+
+
+// ---------- colours from the cover: the game window takes on the cover's main colour ----------
+const TINT_KEY = 'gamelog.tints';
+let TINTS = (()=>{ try{ return JSON.parse(localStorage.getItem(TINT_KEY)) || {}; }catch(e){ return {}; } })();
+function rgbHsl(r, g, b){ r/=255; g/=255; b/=255; const mx = Math.max(r,g,b), mn = Math.min(r,g,b), l = (mx+mn)/2; if(mx===mn) return [0,0,l]; const d = mx-mn, s = l>.5 ? d/(2-mx-mn) : d/(mx+mn); let h = mx===r ? (g-b)/d + (g<b?6:0) : mx===g ? (b-r)/d + 2 : (r-g)/d + 4; return [h*60, s, l]; }
+function coverHue(url){
+  return new Promise(res=>{
+    if(!url) return res(null);
+    if(url in TINTS) return res(TINTS[url]);
+    const i = new Image(); i.crossOrigin = 'anonymous'; i.referrerPolicy = 'no-referrer';
+    i.onload = ()=>{
+      let v = null;
+      try{
+        const c = document.createElement('canvas'); c.width = c.height = 28; const x = c.getContext('2d', {willReadFrequently:true}); x.drawImage(i, 0, 0, 28, 28);
+        const d = x.getImageData(0,0,28,28).data, buckets = new Map();
+        for(let p=0; p<d.length; p+=4){ const [h,s,l] = rgbHsl(d[p], d[p+1], d[p+2]); if(s<.28 || l<.16 || l>.86) continue; const k = Math.round(h/24) % 15, b = buckets.get(k) || {w:0, h:0}; b.w += s; b.h += h*s; buckets.set(k, b); }
+        let best = null; buckets.forEach(b=>{ if(!best || b.w>best.w) best = b; });
+        v = best && best.w > 8 ? Math.round(best.h/best.w) : null;
+      }catch(e){ v = null; }
+      TINTS[url] = v; try{ localStorage.setItem(TINT_KEY, JSON.stringify(TINTS)); }catch(e){}
+      res(v);
+    };
+    i.onerror = ()=>res(null); i.src = url;
+  });
+}
+function applyTint(g){
+  const d = $('#dlgDetail');
+  coverHue(g.cover).then(h=>{
+    if(detailId!==g.id) return;
+    if(h==null){ d.classList.remove('tinted'); return; }
+    d.style.setProperty('--tint-h', h); d.style.setProperty('--tint-l', h>=40 && h<=75 ? '36%' : '45%');   // yellows go a bit darker so white text stays readable
+    d.classList.add('tinted');
+  });
+}
+
+// ---------- session calendar: a month with the game you played most on each day ----------
+function sessionCalendar(){
+  const base = new Date(), m = new Date(base.getFullYear(), base.getMonth() + (state.calMonth||0), 1), y = m.getFullYear(), mo = m.getMonth(), prefix = `${y}-${pad2(mo+1)}`;
+  const byDay = new Map();
+  allSessions().forEach(s=>{ if(!s.d.startsWith(prefix)) return; const e = byDay.get(s.d) || {h:0, g:new Map()}; e.h += s.h; e.g.set(s.g.id, (e.g.get(s.g.id)||0) + s.h); byDay.set(s.d, e); });
+  const lead = (m.getDay()+6)%7, dim = new Date(y, mo+1, 0).getDate(), today = todayISO();
+  let cells = Array(lead).fill('<div class="cal-d empty"></div>').join('');
+  for(let d=1; d<=dim; d++){
+    const k = `${prefix}-${pad2(d)}`, e = byDay.get(k), topId = e ? [...e.g].sort((a,b)=>b[1]-a[1])[0][0] : null, tg = topId ? byId(topId) : null;
+    cells += `<div class="cal-d ${e ? 'has' : ''} ${k===today ? 'today' : ''}" ${e ? `data-day="${k}" data-tip="${esc(`<b>${fmtDay(k)}: ${fmtHM(e.h)}</b>`+[...e.g].sort((a,b)=>b[1]-a[1]).map(([id,h])=>esc(byId(id)?.title||'')+' · '+fmtHM(h)).join('<br>'))}"` : ''}>
+      ${tg?.cover ? `<span class="cal-c" style="background-image:url('${esc(tg.cover)}')"></span>` : e ? `<span class="cal-c" style="background:hsl(${hueOf(tg?.title||'')} 45% 46%)"></span>` : ''}<span class="cal-n">${d}</span>${e ? `<span class="cal-h">${fmtHM(e.h)}</span>` : ''}</div>`;
+  }
+  const total = sum([...byDay.values()].map(e=>e.h));
+  return `<div class="cal">
+    <div class="cal-head"><button type="button" class="icon-btn" data-calm="-1" aria-label="Previous month">‹</button><b>${m.toLocaleDateString('en-GB', {month:'long', year:'numeric'})}</b><span class="sub">${total ? `${fmt1(total)}h on ${byDay.size} day${byDay.size===1?'':'s'}` : 'nothing logged'}</span><button type="button" class="icon-btn" data-calm="1" aria-label="Next month" ${(state.calMonth||0)>=0 ? 'disabled' : ''}>›</button></div>
+    <div class="cal-w">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span>${d}</span>`).join('')}</div>
+    <div class="cal-g">${cells}</div></div>`;
+}
+document.addEventListener('click', e=>{
+  const v = e.target.closest('[data-actv]'), cm = e.target.closest('[data-calm]');
+  if(v){ state.actView = v.dataset.actv; try{ localStorage.setItem('gamelog.actView', state.actView); }catch(err){} render(); }
+  if(cm && !cm.disabled){ state.calMonth = Math.min(0, (state.calMonth||0) + (+cm.dataset.calm)); render(); }
+});
+
+// ---------- friendly empty states ----------
+const emptyState = (ic, title, text, btns='') => `<div class="es"><div class="es-ic">${ic}</div><b>${title}</b><p>${text}</p>${btns ? `<div class="es-b">${btns}</div>` : ''}</div>`;
+document.addEventListener('click', e=>{
+  if(e.target.closest('[data-libclear]')){ Object.assign(state.lib, {q:'', status:'', year:'', focus:'', quick:''}); renderLibrary(); }
+  if(e.target.closest('[data-jnew]')) openJournal(null);
+});
+
+// ---------- Library: quick filters with counts ----------
+function libQuick(){
+  const used = {}; db.games.forEach(g=>{ if(g.platform) used[g.platform] = (used[g.platform]||0) + 1; });
+  const plats = Object.entries(used).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([p])=>[`p:${p}`, p, g=>g.platform===p]);
+  return [['', 'All', ()=>true], ['playing', '▶ Playing', g=>g.status==='Playing'], ['done', '✓ Finished', g=>g.status==='Completed'], ['r9', '★ Rated 9+', g=>g.rating>=9],
+    ['plat', '🏆 Platinum', g=>hasPlat(g)], ['back', '☰ Backlog', g=>g.status==='Backlog'], ...plats].filter(([k,,fn])=>!k || db.games.some(fn));
+}
+
+try{ state.actView = localStorage.getItem('gamelog.actView') || 'heat'; }catch(e){}
+
 function paintCover(g){ document.querySelectorAll(`[data-cover="${g.id}"]`).forEach(el=>{ el.querySelector('img')?.remove(); if(g.cover) el.insertAdjacentHTML('beforeend',`<img src="${esc(g.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`); }); }
 let coverQueue = [], coverRunning = 0;
 function queueCovers(games){
@@ -2206,8 +2652,10 @@ function renderDashboard(){
   $('#view-dashboard').innerHTML = `
   <div class="page-head"><h1>Home</h1></div>
   <div class="grid">
-    ${playing.length ? sect(groups.length?7:12, 'Now Playing', 'What you\'re working through', playing.map(nowRow).join(''), {flush:true}) : ''}
-    ${groups.length ? sect(playing.length?5:12, 'Recurring Games', 'Hours count per year', groups.map(recRow).join(''), {flush:true}) : ''}
+    ${playing.length ? sect(groups.length?7:12, 'Now Playing', 'What you\'re working through', playing.map(g=>swipeWrap('play', g.id, nowRow(g))).join(''), {flush:true}) : (groups.length ? '' : sect(12, 'Now Playing', '', emptyState('🎮', 'Nothing playing right now', 'Pick something from your backlog, or log a game you just started.', '<button class="btn primary" data-act="pick">🎲 Pick for me</button><button class="btn" data-act="add">+ Log a game</button>')))}
+    ${groups.length ? sect(playing.length?5:12, 'Recurring Games', 'Hours count per year', groups.map(g=>swipeWrap('rec', g.id, recRow(g))).join(''), {flush:true}) : ''}
+    ${weekRecapCard()}
+    ${onThisDayCard()}
     <div class="span-12 yearrow">${yearSeg(years, sel)}</div>
     <div class="hero">
       <div style="min-width:0">
@@ -2226,7 +2674,7 @@ function renderDashboard(){
     ${goalsCard(sel==='all' ? THIS_YEAR : +sel, D)}
     ${activityCard()}
     ${soonCard()}
-    ${sect(12, 'Up Next', 'Your play order · drag the covers to change it', next.length?`<div class="shelf" data-dnd>${next.map((g,i)=>`<div class="tile" draggable="true" data-id="${g.id}" data-open="${g.id}">${cover(g,'fill',`<span class="rankpin">${i+1}</span>`+(g.excitement!=null?`<span class="score t6" data-tip="Excitement ${fmt1(g.excitement)} / 10">${fmt1(g.excitement)}</span>`:''))}<div class="tt">${esc(g.title)}</div><div class="tm">${relInfo(g.release)?.future ? '⏳ '+esc(relInfo(g.release).short) : (g.platform?esc(g.platform)+' · ':'')+(est(g)?'~'+fmtH(est(g))+'h':'')}</div><button class="btn small" style="margin-top:7px" data-start="${g.id}">▶ Start</button></div>`).join('')}</div>`:'<div class="empty">Backlog is empty. Nice!</div>', {link:'<button class="lnk" data-act="pick">🎲 Pick for me</button><a href="#backlog" style="margin-left:16px">Full play order</a>'})}
+    ${sect(12, 'Up Next', 'Your play order · drag the covers to change it', next.length?`<div class="shelf" data-dnd>${next.map((g,i)=>`<div class="tile" draggable="true" data-id="${g.id}" data-open="${g.id}">${cover(g,'fill',`<span class="rankpin">${i+1}</span>`+(g.excitement!=null?`<span class="score t6" data-tip="Excitement ${fmt1(g.excitement)} / 10">${fmt1(g.excitement)}</span>`:''))}<div class="tt">${esc(g.title)}</div><div class="tm">${relInfo(g.release)?.future ? '⏳ '+esc(relInfo(g.release).short) : (g.platform?esc(g.platform)+' · ':'')+(est(g)?'~'+fmtH(est(g))+'h':'')}</div><button class="btn small" style="margin-top:7px" data-start="${g.id}">▶ Start</button></div>`).join('')}</div>`:emptyState('🎉', 'Backlog cleared', 'Nothing is waiting. Add the next game you want to play.', '<button class="btn primary" data-act="add">+ Add a game</button>'), {link:'<button class="lnk" data-act="pick">🎲 Pick for me</button><a href="#backlog" style="margin-left:16px">Full play order</a>'})}
   </div>`;
 }
 
@@ -2387,6 +2835,7 @@ function renderStats(){
     ${sect(12, 'Year by Year', '', `<div style="overflow:auto"><table class="ytable"><thead><tr><th>Year</th><th class="num">Hours</th><th class="num">Finished</th><th class="num">Avg rating</th><th class="num">10s</th><th>Best game</th></tr></thead><tbody>
       ${yRows.map(r=>`<tr><td><b>${r.y}</b>${r.y===THIS_YEAR?' <span class="sub" style="font-size:12px">so far</span>':''}</td><td class="num">${fmtH(r.h)}h</td><td class="num">${r.fin}</td><td class="num">${r.avg!=null?fmt1(r.avg):'—'}</td><td class="num">${r.tens}</td>
         <td>${r.best?`<div class="row-flex" style="flex-wrap:nowrap;cursor:pointer" data-open="${r.best.id}">${cover(r.best,'xs')}<span>${esc(r.best.title)}</span>${score(r.best.rating)}</div>`:'—'}</td></tr>`).join('')}</tbody></table></div>`, {flush:true})}
+    ${achievementsCard()}
     ${trophyCabinet(sel)}
     ${sect(12, 'Hall of Fame', `Your 10/10s ${label}`, tens.length?`<div class="shelf">${[...tens].sort((a,b)=>b.year-a.year).map(g=>`<div class="tile" data-open="${g.id}">${cover(g,'fill','<span class="score t10">10</span>')}<div class="tt">${esc(g.title)}</div><div class="tm">${g.year} · ${fmtH(g.runHours)}h</div></div>`).join('')}</div>`:'<div class="empty">No perfect scores here yet.</div>')}
   </div>`;
@@ -2457,7 +2906,8 @@ $('#dlgPlat').addEventListener('close', ()=>render());
 
 function libFiltered(){
   const L = state.lib;
-  let gs = db.games.filter(g=>
+  const qf = L.quick ? libQuick().find(q=>q[0]===L.quick)?.[2] : null;
+  let gs = db.games.filter(g=>(!qf || qf(g)) &&
     (!L.q || norm(g.title+' '+g.notes+' '+g.platform).includes(norm(L.q))) &&
     (!L.status || (L.status==='Recurring' ? g.recurring : g.status===L.status)) && (!L.year || yearsOf(g).includes(+L.year)) && (!L.focus || g.focus===L.focus));
   return gs.sort((a,b)=>{ let x=L.sort==='est'?est(a):a[L.sort], y=L.sort==='est'?est(b):b[L.sort]; if(x==null||x==='') return 1; if(y==null||y==='') return -1;
@@ -2472,6 +2922,7 @@ function renderLibrary(){
   const sortOpts = [['year','Year'],['rating','Rating'],['totalHours','Hours played'],['excitement','Hype'],['title','Title']];
   $('#view-library').innerHTML = `
   <div class="page-head"><div><h1>Library</h1><p class="sub">Every game you've logged, backlogged or dropped. Click a game for details.</p></div></div>
+  <div class="qf">${libQuick().map(([k,l,fn])=>`<button type="button" class="ad-chip sm ${(L.quick||'')===k ? 'on' : ''}" data-qf="${k}">${esc(l)} <span class="qf-n">${db.games.filter(fn).length}</span></button>`).join('')}</div>
   <div class="toolbar">
     <input type="search" id="libQ" placeholder="Search games or notes…" value="${esc(L.q)}">
     <select id="libStatus">${opt('',L.status,'All statuses')}${[...STATUSES,'Recurring'].map(s=>opt(s,L.status)).join('')}</select>
@@ -2481,13 +2932,14 @@ function renderLibrary(){
     <span class="sub">${gs.length} games</span><div class="spacer"></div>
     <div class="seg"><button data-libmode="covers" class="${L.mode==='covers'?'on':''}">▦ Covers</button><button data-libmode="table" class="${L.mode==='table'?'on':''}">☰ Table</button></div>
   </div>
-  ${L.mode==='covers' ? `<div class="shelf" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px">${gs.map(g=>`<div class="tile" data-open="${g.id}">${cover(g,'fill',(g.rating!=null?score(g.rating):'')+gameBadge(g))}<div class="tt">${esc(g.title)}</div><div class="tm">${[g.replay?'↺ Replay':'',yearSpan(g),g.totalHours?fmtH(g.totalHours)+'h':''].filter(Boolean).join(' · ')}</div></div>`).join('') || '<div class="empty">No games match.</div>'}</div>`
+  ${L.mode==='covers' ? `<div class="shelf" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px">${gs.map(g=>`<div class="tile" data-open="${g.id}">${cover(g,'fill',(g.rating!=null?score(g.rating):'')+gameBadge(g))}<div class="tt">${esc(g.title)}</div><div class="tm">${[g.replay?'↺ Replay':'',yearSpan(g),g.totalHours?fmtH(g.totalHours)+'h':''].filter(Boolean).join(' · ')}</div></div>`).join('') || emptyState('🔍', 'No games match', 'Try another search, or clear the filters.', '<button class="btn" data-libclear>Clear filters</button>')}</div>`
   : `<div class="table-wrap"><table><thead><tr>${cols.map(([k,l,c])=>`<th class="${c||''}" data-sort="${k}">${l}${L.sort===k?(L.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead>
   <tbody>${gs.map(g=>`<tr data-open="${g.id}"><td class="title"><div>${cover(g,'xs')}${esc(g.title)}${g.replay?' '+replayTag(g):''}</div></td><td class="num">${yearSpan(g)}</td><td>${gameBadge(g)}</td><td class="num">${g.totalHours?fmtH(g.totalHours):''}</td><td class="num">${est(g)!=null?fmtH(est(g)):''}</td><td class="num">${g.excitement!=null?fmt1(g.excitement):''}</td><td class="num">${g.rating!=null?score(g.rating):''}</td><td>${esc(g.focus)}</td><td>${esc(g.worthIt)}</td><td class="note">${esc(g.notes||g.reasonDropped)}</td></tr>`).join('') || `<tr><td colspan="10" class="empty">No games match.</td></tr>`}</tbody></table></div>`}`;
   const q = $('#libQ'); q.oninput = ()=>{ L.q=q.value; renderLibrary(); const n=$('#libQ'); n.focus(); n.setSelectionRange(n.value.length,n.value.length); };
   $('#libStatus').onchange = e=>{ L.status=e.target.value; renderLibrary(); };
   $('#libYear').onchange = e=>{ L.year=e.target.value; renderLibrary(); };
   $('#libFocus').onchange = e=>{ L.focus=e.target.value; renderLibrary(); };
+  $('#view-library .qf').onclick = e=>{ const b = e.target.closest('[data-qf]'); if(!b) return; L.quick = b.dataset.qf; renderLibrary(); };
   if($('#libSort')) $('#libSort').onchange = e=>{ L.sort=e.target.value; L.dir = L.sort==='title'?1:-1; renderLibrary(); };
 }
 
@@ -2511,8 +2963,8 @@ function renderBacklog(){
     <div class="chips">${[['order','⇅ Play order'],['excitement','Most hyped'],['short','Shortest first'],['title','A–Z']].map(([k,l])=>`<button class="chip ${state.blSort===k?'on':''}" data-blsort="${k}">${l}</button>`).join('')}</div>
     <button class="btn" data-act="pick">🎲 Pick for me</button><button class="btn primary" id="btnAddBacklog">+ Add to backlog</button></div>
   ${state.blSort==='order'
-    ? (back.length ? `<p class="sub" style="margin:-8px 0 12px">Drag games (or use ▲ ▼) to set what you'll play next. The top games show up under “Up next” on the dashboard.</p><div class="queue" data-dnd>${backlogOrdered().map(qrow).join('')}</div>` : '<div class="empty">Your backlog is empty.</div>')
-    : (groups.map(([p,gs])=>`<div class="bl-group"><h3>${p==='Other'?'Other':plat(p)} · ${gs.length}</h3><div class="cards">${gs.map(card).join('')}</div></div>`).join('') || '<div class="empty">Your backlog is empty.</div>')}
+    ? (back.length ? `<p class="sub" style="margin:-8px 0 12px">Drag games (or use ▲ ▼) to set what you'll play next. The top games show up under “Up next” on the dashboard.</p><div class="queue" data-dnd>${backlogOrdered().map((g,i)=>swipeWrap('back', g.id, qrow(g,i).replace(' draggable="true" data-id="'+g.id+'"', ''), 'draggable="true" data-id="'+g.id+'"')).join('')}</div>` : emptyState('📚', 'Your backlog is empty', 'Add games you want to play, then drag them into the order you want.', '<button class="btn primary" data-act="add">+ Add a game</button>'))
+    : (groups.map(([p,gs])=>`<div class="bl-group"><h3>${p==='Other'?'Other':plat(p)} · ${gs.length}</h3><div class="cards">${gs.map(card).join('')}</div></div>`).join('') || emptyState('📚', 'Your backlog is empty', 'Add games you want to play, then drag them into the order you want.', '<button class="btn primary" data-act="add">+ Add a game</button>'))}
   ${extra.map(([l,gs])=>`<div class="bl-group"><h3>${esc(l)} · ${gs.length}</h3><div class="cards">${gs.map(card).join('')}</div></div>`).join('')}`;
   $('#btnAddBacklog').onclick = ()=>openAdd({st:'back'});
 }
@@ -2526,7 +2978,7 @@ function renderJournal(){
     <button class="btn primary" id="btnNewEntry">+ New entry</button></div>
   <div class="journal">${es.map(j=>{ const g = j.gameId ? byId(j.gameId) : db.games.find(x=>norm(x.title)===norm(j.game));
     return `<div class="entry"><h3>${g?cover(g,'sm'):''}<span class="nm">${esc(j.game)}</span>${g&&g.rating!=null?score(g.rating):''}</h3>${j.date?`<div class="sub" style="font-size:12px;margin-bottom:6px">${esc(j.date)}</div>`:''}<p>${esc(j.text)||'<i>No thoughts written yet.</i>'}</p>
-    <div class="acts"><button class="btn small" data-jedit="${j.id}">Edit</button>${g?`<button class="btn small" data-open="${g.id}">Open game</button>`:''}<button class="btn small danger" data-jdel="${j.id}">Delete</button></div></div>`; }).join('') || '<div class="empty">No entries found.</div>'}</div>`;
+    <div class="acts"><button class="btn small" data-jedit="${j.id}">Edit</button>${g?`<button class="btn small" data-open="${g.id}">Open game</button>`:''}<button class="btn small danger" data-jdel="${j.id}">Delete</button></div></div>`; }).join('') || (db.journal.length ? emptyState('🔍', 'Nothing found', 'Try a different search.') : emptyState('✍️', 'No journal entries yet', 'Write longer thoughts about a game here. They also show up in its game window.', '<button class="btn primary" data-jnew>+ New entry</button>'))}</div>`;
   const jq = $('#jq'); jq.oninput = ()=>{ state.jq=jq.value; renderJournal(); const n=$('#jq'); n.focus(); n.setSelectionRange(n.value.length,n.value.length); };
   $('#btnNewEntry').onclick = ()=>openJournal(null);
 }
@@ -2659,7 +3111,7 @@ function openDetail(id){
     ['HowLongToBeat', `<a href="${hltbUrl(g)}" target="_blank" rel="noopener">${g.hltb!=null ? '~'+fmtH(g.hltb)+'h' : 'Look it up'} ↗</a>`]].filter(x=>x[1]);
   body += sect('Information', `<div class="dinfo">${info.map(([k,v])=>`<div><span>${k}</span><span>${v}</span></div>`).join('')}</div>`);
   const huntLink = trophyKind(g) && mode==='play' && !['Yes','No'].includes(g.platinum) ? [['data-dplat="'+(g.platinum==='Hunting' ? '' : 'Hunting')+'"', g.platinum==='Hunting' ? 'Stop the platinum hunt' : (trophyKind(g)==='plat' ? '🏆 Going for the platinum' : '🏅 Going for all achievements')]] : [];
-  const links = [...huntLink, ['data-dcover', '🖼 Change cover'], ['data-dreplay', '↺ Play again', mode==='done'], ['data-edit="'+g.id+'"', 'Edit everything', mode!=='done'], ['data-drop="'+g.id+'"', '✕ Drop it', !['Dropped','Completed'].includes(st) && !rec]]
+  const links = [...huntLink, ['data-dshare', '📤 Share as image', mode==='done' && g.rating!=null], ['data-dcover', '🖼 Change cover'], ['data-dreplay', '↺ Play again', mode==='done'], ['data-edit="'+g.id+'"', 'Edit everything', mode!=='done'], ['data-drop="'+g.id+'"', '✕ Drop it', !['Dropped','Completed'].includes(st) && !rec]]
     .filter(l=>l[2]!==false).map(([a,l])=>`<button ${a}>${l}</button>`).join('');
 
   $('#detBody').innerHTML = `${g.cover ? `<div class="dglow" aria-hidden="true"><i style="background-image:url('${esc(g.cover)}')"></i></div>` : ''}
@@ -2672,9 +3124,10 @@ function openDetail(id){
       <div class="ad-card" style="margin-top:12px"><button class="del" data-ddel>🗑 Delete from my log</button></div></section>`;
   if(!$('#dlgDetail').open || $('#dlgDetail').classList.contains('closing')) $('#dlgDetail').showModal();
   if(!wasOpen){ $('#dlgDetail').scrollTop = 0; growIn($('#detBody')); }
+  applyTint(g);
 }
 $('#dlgDetail').addEventListener('click', e=>{
-  const b = e.target.closest('[data-dcover],[data-dreplay],[data-ddel],[data-dplat],.dj-more'); if(!b) return;
+  const b = e.target.closest('[data-dcover],[data-dreplay],[data-ddel],[data-dplat],[data-dshare],.dj-more'); if(!b) return;
   if(b.hasAttribute('data-dplat')){
     const g = byId(detailId), before = structuredClone(db), v = b.dataset.dplat;
     g.platinum = v; g.platinumAt = v==='Yes' ? todayISO() : '';
@@ -2683,6 +3136,7 @@ $('#dlgDetail').addEventListener('click', e=>{
     return;
   }
   if(b.classList.contains('dj-more')){ const t = b.previousElementSibling; t.classList.toggle('clamp'); b.textContent = t.classList.contains('clamp') ? 'Read more' : 'Show less'; return; }
+  if(b.hasAttribute('data-dshare')) return shareReview(detailId);
   if(b.hasAttribute('data-dcover')) return openCoverPicker(detailId);
   if(b.hasAttribute('data-dreplay')) return replayGame(detailId);
   if(b.hasAttribute('data-ddel')) return deleteGame(detailId);
@@ -2944,8 +3398,9 @@ function activityCard(){
   return sect(12, 'Activity', `Your play sessions over the last ${Math.round(weeks/4.35)} months`, `
       <div class="minis"><div><b>${fmt1(sum(week.map(e=>e.h)))}h</b><span>this week</span></div><div><b>${week.length} / 7</b><span>days played this week</span></div>
         <div><b>${cur?'🔥 ':''}${cur}</b><span>day streak</span></div><div><b>${best}</b><span>best streak (${days_(best)})</span></div></div>
-      ${heatmap(days, weeks)}
-      <div class="legend" style="margin:10px 0 0;gap:4px;align-items:center">Less ${[0,30,55,78,100].map(dot).join('')} More
+      <div class="chips" style="margin:2px 0 12px"><button class="chip ${state.actView!=='cal' ? 'on' : ''}" data-actv="heat">Heatmap</button><button class="chip ${state.actView==='cal' ? 'on' : ''}" data-actv="cal">Calendar</button></div>
+      ${state.actView==='cal' ? sessionCalendar() : heatmap(days, weeks)}
+      <div class="legend" style="margin:10px 0 0;gap:4px;align-items:center">${state.actView==='cal' ? '' : `Less ${[0,30,55,78,100].map(dot).join('')} More`}
         ${days.size && topWeek ? `<span style="margin-left:auto">Most played this week: <b style="color:var(--text)">${esc(topWeek[0])}</b> (${fmtHM(topWeek[1])})</span>` : ''}</div>
       ${days.size ? '' : '<p class="sub" style="font-size:13px;margin-top:8px">Nothing logged yet. Tap <b>+1h</b> or <b>+ Session</b> on a game you\'re playing and the calendar fills up.</p>'}`,
     {link:'<button class="lnk" data-session="">+ Log session</button>'});
@@ -3135,7 +3590,7 @@ function renderShows(){
   $('#view-shows').innerHTML = `
   <div class="page-head"><h1>Shows</h1><div class="spacer"></div><button class="btn primary" data-addshow>+ Add a show</button></div>
   <div class="grid">
-    ${sect(12, 'Watching', watching.length ? 'What you\'re in the middle of' : '', watching.length ? watching.map(showRow).join('') : '<div class="empty">Nothing on the go. Tap <b>+ Add a show</b> to start tracking one.</div>', {flush:true})}
+    ${sect(12, 'Watching', watching.length ? 'What you\'re in the middle of' : '', watching.length ? watching.map(s=>swipeWrap('show', s.id, showRow(s))).join('') : emptyState('📺', 'Nothing on the go', 'Add a show and track the episodes as you watch.', '<button class="btn primary" data-addshow>+ Add a show</button>'), {flush:true})}
     <div class="kpis">
       ${kpi('blue','tv','TV hours', `${fmtH(tvH)}<small>h</small>`, `in ${THIS_YEAR} · ≈ ${fmt1(tvH/24)} days`)}
       ${kpi('purple','list','Episodes', tvE.toLocaleString(), `in ${THIS_YEAR} · ≈ ${fmt1(tvE/dayN)} a day`)}
@@ -3316,6 +3771,7 @@ function mergeDb(local, remote){
   const out = {...remote, ...local, version:Math.max(local.version||0, remote.version||0), deleted:{}};
   for(const k of SYNC_KEYS){ const r = mergeList(local[k], remote[k], local.deleted?.[k], remote.deleted?.[k]); out[k] = r.list; out.deleted[k] = r.del; }
   out.journal.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  if(local.badges || remote.badges) out.badges = {...(remote.badges||{}), ...(local.badges||{})};
   // goals: the most recently edited set wins
   const gl = local.goals, gr = remote.goals;
   if(gl || gr) out.goals = (gl?.updatedAt||0) >= (gr?.updatedAt||0) ? gl : gr;
@@ -3644,6 +4100,8 @@ function dataAction(act){
   if(act==='platforms'){ openPlatforms(); return; }
   if(act==='pick'){ openPick(); return; }
   if(act==='goals'){ openGoals(); return; }
+  if(act==='add'){ openAdd(); return; }
+  if(act==='badges'){ location.hash = '#stats'; setTimeout(()=>$('#achievements')?.scrollIntoView({behavior:'smooth', block:'start'}), 350); return; }
   const today = new Date().toISOString().slice(0,10);
   if(act==='covers'){ const miss = db.games.filter(g=>!g.cover); if(!miss.length){ toast('Every game already has a cover 🎉'); return; } toast(`Looking for ${miss.length} covers…`); queueCovers(miss); }
   if(act==='export'){ download(`game-log-backup-${today}.json`, JSON.stringify(db,null,2), 'application/json'); localStorage.setItem(BACKUP_KEY,today); render(); toast('Backup downloaded'); }
@@ -3843,7 +4301,7 @@ async function wrapCanvas(R){
   return c;
 }
 async function saveWrapImage(R){
-  toast('Making your image…');
+  toast('Making your image…'); $('#dlgWrap h2').textContent = 'Your year as an image';
   let blob;
   try{ blob = await new Promise(async res=>(await wrapCanvas(R)).toBlob(res, 'image/png')); }catch(e){ blob = null; }
   if(!blob){ toast('Couldn\'t make the image'); return; }
@@ -3880,6 +4338,7 @@ route();
 queueCovers(db.games.filter(g=>!g.cover && !g.coverTried));
 setTimeout(()=>queueMeta(db.games.filter(g=>!g.metaTried)), 4000);
 setTimeout(refreshReleases, 7000);
+setTimeout(()=>checkBadges(true), 1500);
 </script>
 </body>
 </html>

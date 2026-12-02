@@ -622,7 +622,9 @@ nav a .ni{transition:transform .2s var(--spring)}nav a:active .ni{transform:scal
 @media (max-width:700px){dialog[open]::before{content:"";position:fixed;z-index:10;top:calc(6px + env(safe-area-inset-top));left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:color-mix(in srgb,var(--muted) 45%,transparent);pointer-events:none}}
 /* phone: windows use the full width (the desktop widths above are set by id, so they need repeating here) */
 @media (max-width:700px){
-  dialog,#dlgDetail,#dlgGoals,#dlgPick,#dlgScan,#dlgSession{width:100vw;max-width:100vw}
+  dialog[open]{width:100vw!important;max-width:100vw!important}
+  /* the window fits the space above the keyboard, so what you type stays in view */
+  dialog[open]{inset:auto 0 auto 0;top:var(--vvt,0px);height:var(--vvh,100%);max-height:var(--vvh,100%)}
   /* iOS-style floating glass tab bar with a bubble that slides to the tab you tap */
   nav{left:14px;right:14px;bottom:calc(8px + env(safe-area-inset-bottom));padding:5px;border-radius:999px;border-top:0;
     background:color-mix(in srgb,var(--surface) 58%,transparent);backdrop-filter:saturate(190%) blur(24px);-webkit-backdrop-filter:saturate(190%) blur(24px);
@@ -761,6 +763,17 @@ nav .segi,.chips .segi{border-radius:999px;background:var(--bubble);box-shadow:i
 #addFoot{justify-content:stretch}
 .ad-save{flex:1;padding:13px;font-size:16px}
 @media (max-width:700px){.ad-bar{padding-top:max(18px,calc(env(safe-area-inset-top) + 14px))}#addBody{padding:0 16px 16px}}
+#dlgEdit{width:min(600px,94vw)}
+#editBody{padding:0 22px 22px;flex:1 0 auto}
+.ed-title{flex:1;text-align:center;font-weight:700;font-size:17px}
+.ad-title{display:block;width:100%;border:0;background:none;outline:0;padding:2px 0;font:600 16.5px/1.25 inherit;color:var(--text);border-bottom:1px dashed transparent}
+.ad-title:focus{border-bottom-color:var(--muted)}
+.ad-esearch{margin:-6px 0 12px;padding:4px 12px}
+.ad-date{border:0;border-radius:10px;background:var(--surface);padding:8px 10px;font-size:15px;color:var(--text);font-family:inherit;min-width:0}
+.ad-x{width:28px!important;height:28px!important;font-size:12px!important;background:none!important;color:var(--muted)}
+.ad-addval{border:1.5px dashed color-mix(in srgb,var(--muted) 60%,transparent);background:none;border-radius:14px;padding:12px 14px;width:100%;text-align:left;color:var(--accent);font-weight:600;font-size:15px;cursor:pointer}
+.ad-clear{border:0;background:none;color:var(--accent);font-size:12.5px;font-weight:600;text-transform:none;letter-spacing:0;margin-left:10px;cursor:pointer;padding:0}
+@media (max-width:700px){#editBody{padding:0 16px 16px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .hidden{display:none!important}
 .hb2{display:grid;grid-template-columns:minmax(0,150px) 1fr minmax(96px,auto);gap:10px;align-items:center;padding:6px 0;font-size:14px}
@@ -912,6 +925,11 @@ nav .segi,.chips .segi{border-radius:999px;background:var(--bubble);box-shadow:i
   <div class="ad-bar"><button type="button" class="icon-btn" id="addBack" aria-label="Back">‹</button><div class="ad-steps" id="addSteps"></div><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
   <div id="addBody"></div>
   <div class="dlg-foot hidden" id="addFoot"><button type="button" class="btn primary ad-save" id="addSave">Save</button></div>
+</dialog>
+<dialog id="dlgEdit" aria-label="Edit game" data-guard="1">
+  <div class="ad-bar"><span style="width:36px"></span><div class="ed-title" id="editTitle">Edit</div><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+  <div id="editBody"></div>
+  <div class="dlg-foot" id="editFoot"><button type="button" class="btn primary ad-save" id="editSave">Save</button></div>
 </dialog>
 <dialog id="dlgSession">
   <form id="sessionForm" novalidate>
@@ -1358,6 +1376,13 @@ function floatFrom(el, text){
   document.addEventListener('cancel', e=>{ if(e.target.tagName==='DIALOG' && !RM.matches){ e.preventDefault(); e.target.close(); } }, true);
   document.addEventListener('touchstart', ()=>{}, {passive:true});   // lets :active (the press) work on iPhone
 }
+// phone: keep windows inside the visible area; it shrinks and moves when the keyboard opens
+if(window.visualViewport){
+  const vv = window.visualViewport, root = document.documentElement;
+  const fit = () => { root.style.setProperty('--vvh', vv.height+'px'); root.style.setProperty('--vvt', vv.offsetTop+'px'); };
+  vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
+}
+const keyboardOpen = () => !!window.visualViewport && window.visualViewport.height < window.innerHeight - 120;
 // phone: swipe a window down to close it, like an iOS sheet. Works when the window is scrolled to the top.
 {
   const phone = matchMedia('(max-width:700px)');
@@ -1375,7 +1400,7 @@ function floatFrom(el, text){
   document.addEventListener('input', e=>{ const dl = e.target.closest?.('dialog'); if(dl) dl.dataset.dirty = '1'; }, true);
   document.addEventListener('touchstart', e=>{
     d = null;
-    if(!phone.matches || e.touches.length>1) return;
+    if(!phone.matches || e.touches.length>1 || keyboardOpen()) return;
     const dl = e.target.closest('dialog[open]'); if(!dl || dl.classList.contains('closing')) return;
     d = dl; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = performance.now(); dy = 0; mode = null;
   }, {passive:true});
@@ -1807,6 +1832,7 @@ $('#dlgAdd').addEventListener('click', e=>{
   if(d.adplain!==undefined){ addPick({title:A.q.trim(), cover:'', plats:[], genre:'', release:''}); return; }
   if(d.adgo){ A.step = +d.adgo; drawAdd(); setTimeout(()=>$('#addQ')?.focus(), 50); return; }
   if(d.adst){ A.st = d.adst; A.step = 2; drawAdd(); $('#dlgAdd').scrollTop = 0; return; }
+  if(d.adset || d.adtog || d.adh) $('#dlgAdd').dataset.dirty = '1';
   if(d.adset){ A[d.adset] = d.untap!==undefined && A[d.adset]===d.v ? '' : d.v; addRedraw(); return; }
   if(d.adtog){ A[d.adtog] = !A[d.adtog]; addRedraw(); return; }
   if(d.adh){ A.hours = Math.max(0, Math.round(((+A.hours||0) + (+d.adh))*2)/2); const i = $('#dlgAdd [data-adin="hours"]'); if(i) i.value = A.hours; return; }
@@ -1839,6 +1865,152 @@ function saveAdd(){
   if(!g.cover) queueCovers([g]);
   if(!g.wd) queueMeta([g]);
   setTimeout(()=>openDetail(g.id), 260);
+}
+
+// ---------- edit a game: the same controls as adding, everything on one page ----------
+const ED_ST = [['Playing','▶','Playing'],['Completed','✓','Finished'],['Backlog','☰','Backlog'],['Dropped','✕','Gave up'],['Paused','❚❚','Paused'],['Waiting for patch','⧗','Waiting for patch']];
+let ED = null;
+function openEdit(id, preset={}){
+  const g = byId(id); if(!g) return;
+  const j = journalFor(g);
+  ED = {id, title:g.title, cover:g.cover||'', wd:g.wd||'', coverPicked:false, status:g.status, platform:g.platform||'', startedAt:g.startedAt||'', finishedAt:g.finishedAt||'', duration:g.duration||'',
+    years:Object.entries(g.hoursByYear||{}).map(([y,h])=>({y:+y, h})).sort((a,b)=>a.y-b.y), rating:g.rating ?? null, excitement:g.excitement ?? null,
+    worthIt:g.worthIt||'', notes:g.notes||'', reasonDropped:g.reasonDropped||'', owned:g.owned!==false, hltb:g.hltb ?? '', credits:g.credits||'',
+    platinum:g.platinum==='N/A' ? '' : (g.platinum||''), platinumAt:g.platinumAt||'', blownAway:g.blownAway||'', stunner:g.stunner||'', bummer:g.bummer||'', tooLong:g.tooLong||'', tooShort:g.tooShort||'',
+    focus:g.focus||'', genre:g.genre||'', release:g.release||'', replay:!!g.replay, recurring:!!g.recurring, label:g.label||'', thoughts:j ? j.text : '',
+    moreOpen:!!preset.moreOpen, search:null, heading:preset.heading||'Edit', ...(preset.data||{})};
+  if(!ED.years.length && !['Backlog','Waiting for patch'].includes(ED.status)) ED.years.push({y:THIS_YEAR, h:0});
+  if(ED.status==='Completed' && ED.rating==null && preset.data) ED.rating = 8;
+  $('#dlgEdit').showModal(); drawEdit(); $('#dlgEdit').scrollTop = 0;
+}
+function drawEdit(){
+  const E = ED, st = E.status, done = st==='Completed', drop = st==='Dropped', waiting = ['Backlog','Waiting for patch'].includes(st), kind = trophyKind({platform:E.platform});
+  $('#editTitle').textContent = E.heading;
+  const chip = (key, v, label, untap) => `<button type="button" class="ad-chip ${E[key]===v ? 'on' : ''}" data-edset="${key}" data-v="${esc(v)}" ${untap ? 'data-untap' : ''}>${esc(label||v)}</button>`;
+  const chips = (key, opts, labels={}) => `<div class="ad-chips">${opts.map(v=>`<button type="button" class="ad-chip sm ${E[key]===v ? 'on' : ''}" data-edset="${key}" data-v="${esc(v)}" data-untap>${esc(labels[v]||v)}</button>`).join('')}</div>`;
+  const grp = (label, inner) => `<div class="ad-grp"><div class="ad-lbl">${label}</div>${inner}</div>`;
+  const mrow = (label, inner) => `<div class="ad-mrow"><div class="ad-lbl">${label}</div>${inner}</div>`;
+  const row = (label, inner) => `<div class="ad-row"><span>${label}</span>${inner}</div>`;
+  const tog = key => `<button type="button" class="ad-tog ${E[key] ? 'on' : ''}" data-edtog="${key}" role="switch" aria-checked="${!!E[key]}"></button>`;
+  const dateIn = key => `<input type="date" class="ad-date" data-edin="${key}" value="${E[key]||''}" max="${todayISO()}">`;
+  const slider = (key, label, words, addText) => E[key]==null
+    ? grp(label, `<button type="button" class="ad-addval" data-edval="${key}">+ ${addText}</button>`)
+    : (()=>{ const w = words(E[key]); return grp(`${label}<button type="button" class="ad-clear" data-edclear="${key}">Remove</button>`, `<div class="ad-card ad-slide" style="--c:${w[1]}"><div class="ad-big"><b data-edvalt="${key}">${fmt1(E[key])}</b><span data-edword="${key}">${w[0]}</span></div><input type="range" min="0" max="10" step="0.1" value="${E[key]}" data-edrange="${key}" aria-label="${label}"><div class="ad-ends"><span>0</span><span>10</span></div></div>`); })();
+  const total = sum(E.years.map(r=>parseFloat(String(r.h).replace(',','.'))||0));
+  let h = `<div class="ad-found">${cover({id:'', title:E.title, cover:E.cover}, 'sm')}<div style="min-width:0;flex:1"><input class="ad-title" data-edin="title" value="${esc(E.title)}" aria-label="Game name" autocomplete="off"><small>${esc([relText(E.release), (E.genre||'').split(',')[0]].filter(Boolean).join(' · ') || 'Tap the name to change it')}</small></div><button type="button" class="ad-change" data-edsearch>🔍 Find</button></div>`;
+  if(E.search){
+    const hs = E.search.hits;
+    h += `<div class="ad-card ad-esearch">${hs==null ? '<p class="sub ad-tip">Searching…</p>' : hs==='offline' ? '<p class="sub ad-tip">Search needs an internet connection.</p>'
+      : hs.length ? hs.map((x,i)=>`<button type="button" class="ad-hit" data-edhit="${i}"><span class="cover sm" style="--h:${hueOf(x.title)}"><span class="ini">${initials(x.title)}</span>${x.cover ? `<img src="${esc(x.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span><span><b>${esc(x.title)}</b><small>${esc([relText(x.release), x.plats.slice(0,4).join(', ')].filter(Boolean).join(' · '))}</small></span></button>`).join('')
+      : '<p class="sub ad-tip">Nothing found. Try a different name above.</p>'}<button type="button" class="ad-plain" data-edsearchclose>Keep it as it is</button></div>`;
+  }
+  h += grp('Status', `<div class="ad-chips">${ED_ST.map(([s,ic,l])=>chip('status', s, ic+' '+l)).join('')}</div>`);
+  h += grp('Platform', `<div class="ad-chips">${[...PLAT_OPTS, ...(E.platform && !PLAT_OPTS.includes(E.platform) ? [E.platform] : [])].map(p=>chip('platform', p, p, true)).join('')}<button type="button" class="ad-chip" data-edother>Other…</button></div>`);
+  if(!waiting || E.years.length){
+    const yrs = E.years.map((r,i)=>row(`⏱ Hours in ${r.y}`, `<span class="ad-step"><button type="button" data-edh="${i}" data-d="-1" aria-label="One hour less">−</button><input type="number" inputmode="decimal" min="0" step="0.5" data-edyear="${i}" value="${r.h}" aria-label="Hours in ${r.y}"><button type="button" data-edh="${i}" data-d="1" aria-label="One hour more">+</button>${E.years.length>1 ? `<button type="button" class="ad-x" data-edrmyear="${i}" aria-label="Remove ${r.y}">✕</button>` : ''}</span>`)).join('');
+    h += grp(E.recurring ? 'Hours per year' : 'The playthrough', `<div class="ad-card">
+      ${E.recurring ? '' : row('▶ Started', dateIn('startedAt'))}
+      ${!E.recurring && (done || drop) ? row(done ? '✓ Finished' : '✕ Stopped', dateIn('finishedAt')) : ''}
+      ${yrs}
+      <div class="ad-row"><button type="button" class="ad-plain" style="padding:0" data-edaddyear>+ Add a year</button><span class="sub">${E.years.length>1 ? `Total ${fmt1(total)}h` : ''}</span></div></div>`);
+  }
+  if(done || drop || E.rating!=null) h += slider('rating', 'Your rating', ratingWord, 'Add a rating');
+  if(done) h += grp('Worth your time?', chips('worthIt', ['Hell yes','Yes','Meh','No'])) + grp('In one line', `<textarea class="ad-input" rows="2" data-edin="notes" placeholder="What stuck with you?">${esc(E.notes)}</textarea>`);
+  if(drop) h += grp('Why did you stop?', `<textarea class="ad-input" rows="2" data-edin="reasonDropped" placeholder="Too grindy, lost interest…">${esc(E.reasonDropped)}</textarea>`);
+  h += grp(waiting ? 'Before you play' : 'Before playing', `<div class="ad-card">${row('🛒 I own it', tog('owned'))}${row('⌛ Length', `<span class="ad-len"><input type="number" inputmode="decimal" min="0" step="0.5" placeholder="?" data-edin="hltb" value="${E.hltb}" aria-label="Length in hours"><span>h</span><a href="${hltbUrl({title:E.title, hltbId:byId(E.id)?.hltbId})}" target="_blank" rel="noopener">Look up ↗</a></span>`)}</div>`);
+  h += slider('excitement', waiting ? 'How excited are you?' : 'How excited were you before playing?', hypeWord, waiting ? 'Add how excited you are' : 'Add how excited you were');
+  const YN4 = ['Hell yes','Yes','Kinda','No'];
+  let m = '';
+  if(done || drop) m += mrow('Blown away?', chips('blownAway', YN4)) + mrow('Stunner?', chips('stunner', YN4)) + mrow('Bummer?', chips('bummer', YN4))
+    + mrow('Too long?', chips('tooLong', ['No','A bit','Yes'])) + mrow('Too short?', chips('tooShort', ['No','A bit','Yes'])) + mrow('Rolled credits?', chips('credits', ['Yes','Sort of','No']));
+  if(kind || E.platinum==='Yes'){
+    m += mrow(kind==='plat' ? '🏆 Platinum trophy' : kind==='ach' ? '🏅 All achievements' : '💯 100% completion', chips('platinum', ['Hunting','Yes','No'], {Hunting:'Going for it', Yes:kind==='plat' ? 'Got it 🏆' : 'Got it', No:'Not going for it'}));
+    if(E.platinum==='Yes') m += `<div class="ad-row"><span>Earned on</span>${dateIn('platinumAt')}</div>`;
+  }
+  if(done || drop) m += mrow('Over the course of', `<input class="ad-input" data-edin="duration" value="${esc(E.duration)}" placeholder="Worked out from the dates">`);
+  m += mrow('Story or gameplay?', chips('focus', ['Story','Gameplay','Both']));
+  m += mrow('Genre', `<input class="ad-input" data-edin="genre" value="${esc(E.genre)}">`);
+  m += mrow('Release date', `<input class="ad-input" data-edin="release" value="${esc(E.release)}" placeholder="2026-11-19, 2027 or TBA">`);
+  if(!E.recurring) m += mrow('Name for this playthrough', `<input class="ad-input" data-edin="label" value="${esc(E.label)}" placeholder="For example: + DLC, or Shiny hunt">`);
+  m += `<div class="ad-row"><span>↺ I've played it before (replay)</span>${tog('replay')}</div><div class="ad-row"><span>↻ I keep coming back to it (like Mario Kart)</span>${tog('recurring')}</div>`;
+  m += mrow('Full thoughts (saved to your Journal)', `<textarea class="ad-input" rows="5" data-edin="thoughts">${esc(E.thoughts)}</textarea>`);
+  h += `<details class="ad-more"${E.moreOpen ? ' open' : ''}><summary>More details</summary>${m}</details>`;
+  $('#editBody').innerHTML = h;
+}
+function editRedraw(){ const sc = $('#dlgEdit').scrollTop; drawEdit(); $('#dlgEdit').scrollTop = sc; }
+async function editSearch(){
+  const E = ED; E.search = {hits:null}; editRedraw();
+  try{ const r = await gameLookup(searchTitle(E.title)); if(ED===E && E.search){ E.search.hits = r; editRedraw(); } }
+  catch(e){ if(ED===E && E.search){ E.search.hits = 'offline'; editRedraw(); } }
+}
+$('#dlgEdit').addEventListener('input', e=>{
+  const t = e.target, E = ED; if(!E) return;
+  if(t.dataset.edin){ E[t.dataset.edin] = t.value; return; }
+  if(t.dataset.edyear){ E.years[+t.dataset.edyear].h = t.value; return; }
+  if(t.dataset.edrange){
+    const k = t.dataset.edrange, v = +t.value; E[k] = v;
+    const w = (k==='rating' ? ratingWord : hypeWord)(v);
+    $('#dlgEdit').querySelectorAll(`[data-edvalt="${k}"]`).forEach(x=>x.textContent = fmt1(v));
+    $('#dlgEdit').querySelectorAll(`[data-edword="${k}"]`).forEach(x=>x.textContent = w[0]);
+    t.closest('.ad-slide')?.style.setProperty('--c', w[1]);
+  }
+});
+$('#dlgEdit').addEventListener('toggle', e=>{ if(e.target.classList?.contains('ad-more') && ED) ED.moreOpen = e.target.open; }, true);
+$('#dlgEdit').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b || !ED) return; const E = ED, d = b.dataset;
+  if(b.id==='editSave') return saveEdit();
+  if(d.close!==undefined) return;
+  $('#dlgEdit').dataset.dirty = '1';
+  if(d.edset){
+    E[d.edset] = d.untap!==undefined && E[d.edset]===d.v ? '' : d.v;
+    if(d.edset==='status'){
+      if(['Completed','Dropped'].includes(d.v) && !E.finishedAt) E.finishedAt = todayISO();
+      if(d.v==='Playing' && !E.startedAt) E.startedAt = todayISO();
+      if(!E.years.length && !['Backlog','Waiting for patch'].includes(d.v)) E.years.push({y:THIS_YEAR, h:0});
+      if(d.v==='Completed' && E.rating==null) E.rating = 8;
+    }
+    if(d.edset==='platinum' && E.platinum==='Yes' && !E.platinumAt) E.platinumAt = E.finishedAt || todayISO();
+    return editRedraw();
+  }
+  if(d.edtog){ E[d.edtog] = !E[d.edtog]; return editRedraw(); }
+  if(d.edh){ const r = E.years[+d.edh]; r.h = Math.max(0, Math.round(((parseFloat(String(r.h).replace(',','.'))||0) + (+d.d))*2)/2); const i = $(`#dlgEdit [data-edyear="${d.edh}"]`); if(i) i.value = r.h; return; }
+  if(d.edaddyear!==undefined){ const ys = E.years.map(r=>r.y); E.years.push({y:!ys.includes(THIS_YEAR) ? THIS_YEAR : Math.min(...ys)-1, h:0}); E.years.sort((a,b)=>a.y-b.y); return editRedraw(); }
+  if(d.edrmyear){ E.years.splice(+d.edrmyear, 1); return editRedraw(); }
+  if(d.edval){ E[d.edval] = d.edval==='rating' ? 8 : 7; return editRedraw(); }
+  if(d.edclear){ E[d.edclear] = null; return editRedraw(); }
+  if(d.edother!==undefined){ const p = (prompt('Which platform?', E.platform && !PLAT_OPTS.includes(E.platform) ? E.platform : '')||'').trim(); if(p){ E.platform = p; editRedraw(); } return; }
+  if(d.edsearch!==undefined) return editSearch();
+  if(d.edsearchclose!==undefined){ E.search = null; return editRedraw(); }
+  if(d.edhit){ const x = E.search?.hits?.[+d.edhit]; if(!x) return; Object.assign(E, {title:x.title, cover:x.cover||E.cover, wd:x.wd||E.wd, genre:x.genre||E.genre, release:x.release||E.release, coverPicked:true, search:null}); if(!E.platform && x.plats.length===1) E.platform = x.plats[0]; return editRedraw(); }
+});
+function saveEdit(){
+  const E = ED, g = byId(E.id); if(!g) return;
+  const title = String(E.title||'').trim(); if(!title){ toast('Give the game a name first'); return; }
+  const wasPlat = hasPlat(g), renamed = norm(g.title)!==norm(title);
+  let rel = String(E.release||'').trim();
+  if(/^tba$/i.test(rel)) rel = 'TBA'; else if(rel && !RELEASE_RE.test(rel)){ const dd = new Date(rel); if(isNaN(dd)){ toast('Release date: use 2026-11-19, 2026-11, 2026 or TBA'); return; } rel = isoOf(dd); }
+  const hb = {};
+  E.years.forEach(r=>{ const v = Math.max(0, parseFloat(String(r.h).replace(',','.'))||0); if(r.y>1900) hb[r.y] = Math.round(((hb[r.y]||0)+v)*100)/100; });
+  if(['Backlog','Waiting for patch'].includes(E.status)) for(const y in hb) if(!hb[y]) delete hb[y];
+  const len = parseFloat(String(E.hltb).replace(',','.'));
+  Object.assign(g, {title, status:E.status, platform:E.platform, startedAt:E.startedAt, finishedAt:['Completed','Dropped'].includes(E.status) ? E.finishedAt : (E.status==='Playing' ? '' : E.finishedAt), duration:String(E.duration||'').trim(), hoursByYear:hb,
+    rating:E.rating==null ? null : Math.round(E.rating*10)/10, excitement:E.excitement==null ? null : Math.round(E.excitement*10)/10, worthIt:E.worthIt, notes:String(E.notes||'').trim(), reasonDropped:String(E.reasonDropped||'').trim(),
+    owned:!!E.owned, hltb:len>0 ? Math.round(len*10)/10 : null, credits:E.credits, platinum:E.platinum, platinumAt:E.platinum==='Yes' ? (E.platinumAt || E.finishedAt || todayISO()) : '',
+    blownAway:E.blownAway, stunner:E.stunner, bummer:E.bummer, tooLong:E.tooLong, tooShort:E.tooShort, focus:E.focus, genre:String(E.genre||'').trim(), release:rel, replay:!!E.replay, recurring:!!E.recurring, label:String(E.label||'').trim()});
+  if(g.status==='Playing' && !g.startedAt) g.startedAt = todayISO();
+  if(['Completed','Dropped'].includes(g.status) && g.startedAt && !g.finishedAt) g.finishedAt = todayISO();
+  if(g.startedAt && g.finishedAt && !g.duration) g.duration = spanText(daysBetween(g.startedAt, g.finishedAt));
+  if(E.coverPicked){ g.cover = E.cover; g.coverTried = !!E.cover; g.wd = E.wd; g.metaTried = true; }
+  else if(renamed && !g.coverTried) g.cover = '';
+  const thoughts = String(E.thoughts||'').trim(), j = journalFor(g);
+  if(thoughts){
+    if(j){ j.text = thoughts; j.game = g.title; j.gameId = g.id; }
+    else db.journal.unshift({id:uid('j'), game:g.title, gameId:g.id, text:thoughts, date:todayISO()});
+  } else if(j && j.gameId===g.id) db.journal = db.journal.filter(x=>x!==j);
+  if(!wasPlat && hasPlat(g)) shineId = g.id;
+  ED = null; $('#dlgEdit').close();
+  save('Saved changes');
+  if(!g.cover) queueCovers([g]);
 }
 
 function paintCover(g){ document.querySelectorAll(`[data-cover="${g.id}"]`).forEach(el=>{ el.querySelector('img')?.remove(); if(g.cover) el.insertAdjacentHTML('beforeend',`<img src="${esc(g.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`); }); }
@@ -2490,7 +2662,7 @@ function replayGame(id){
   RUN_FIELDS.forEach(k=>{ g[k] = k in BLANK ? BLANK[k] : ''; });
   Object.assign(g, {status:'Playing', replay:true, label:'', hoursByYear:{}, startedAt:todayISO(), finishedAt:''});
   $('#dlgDetail').close(); save(`Replaying ${g.title} ↺`);
-  openForm(g.id);
+  openEdit(g.id, {heading:'New playthrough'});
 }
 function deleteGame(id){
   const g = byId(id); if(!g || !confirm(`Delete “${g.title}” from your log?`)) return;
@@ -3373,8 +3545,8 @@ document.addEventListener('click', e=>{
 
   if(d.top){ applyOrder([d.top]); return; }
   if(d.move){ const ids = backlogOrdered().map(g=>g.id), i = ids.indexOf(d.move), j = i + (+d.dir); if(i<0 || j<0 || j>=ids.length) return; [ids[i],ids[j]] = [ids[j],ids[i]]; applyOrder(ids); return; }
-  if(d.edit){ openForm(d.edit); return; }
-  if(d.finish){ const g = byId(d.finish), today = todayISO(); openForm(d.finish, {status:'Completed', credits:'Yes', finishedAt:today, ...(g.startedAt ? {duration:spanText(daysBetween(g.startedAt, today))} : {}), ...(g.platinum==='Hunting' ? {platinum:'Yes', platinumAt:today} : {})}); return; }
+  if(d.edit){ openEdit(d.edit); return; }
+  if(d.finish){ const g = byId(d.finish), today = todayISO(); openEdit(d.finish, {heading:'Log finish', data:{status:'Completed', credits:g.credits||'Yes', finishedAt:today, ...(g.startedAt ? {duration:spanText(daysBetween(g.startedAt, today))} : {}), ...(g.platinum==='Hunting' ? {platinum:'Yes', platinumAt:today} : {})}}); return; }
   if(d.start){ const g=byId(d.start); g.status='Playing'; if(!g.startedAt || g.finishedAt){ g.startedAt = todayISO(); g.finishedAt = ''; } save(`Now playing: ${g.title} 🎮`); return; }
   if(d.drop){ const g=byId(d.drop); const why=prompt(`Why are you dropping “${g.title}”? (optional)`, g.reasonDropped||''); if(why===null) return; const before = structuredClone(db); g.status='Dropped'; g.reasonDropped=why; save(`Dropped ${g.title}`, undoTo(before)); return; }
   if(d.year){ state.dashYear = d.year==='all'?'all':+d.year; render(); return; }

@@ -47,7 +47,7 @@ self.addEventListener('fetch', e=>{
     const fresh = req.mode==='navigate' ? fetch(req.url, {cache:'no-cache', credentials:'same-origin'}) : fetch(req, {cache:'no-cache'});
     e.respondWith(fresh.then(r=>{ const cp = r.clone(); caches.open(CACHE).then(c=>c.put(req,cp)); return r; })
       .catch(()=>caches.match(req).then(r=>r || caches.match('index.html'))));
-  } else if(req.destination==='image'){
+  } else if(req.destination==='image' && req.mode!=='cors'){   // covers the app reads pixels from (share image, cover colours) skip this cache: its copies can't be read
     e.respondWith(caches.open(IMG).then(c=>c.match(req).then(hit=>hit || fetch(req).then(r=>{ c.put(req,r.clone()); return r; }))));
   }
 });

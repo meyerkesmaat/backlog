@@ -690,6 +690,77 @@ nav .segi,.chips .segi{border-radius:999px;background:var(--bubble);box-shadow:i
 }
 /* if the phone asks for less transparency, keep things solid */
 @media (prefers-reduced-transparency: reduce){:root{--glass:var(--surface)!important}}
+/* ---------- add a game: three short steps ---------- */
+#dlgAdd{width:min(560px,94vw)}
+#addBody{padding:0 22px 22px;flex:1 0 auto}
+.ad-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:14px 14px 8px;background:linear-gradient(var(--surface) 65%,color-mix(in srgb,var(--surface) 0%,transparent))}
+.ad-bar .icon-btn{width:36px;height:36px;font-size:18px;font-weight:700;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:0 4px 14px rgba(0,0,0,.08),inset 0 0 0 .5px var(--glass-edge),inset 0 1px 0 var(--glass-hi)}
+.ad-steps{flex:1;display:flex;justify-content:center;gap:6px}
+.ad-steps i{width:7px;height:7px;border-radius:4px;background:var(--fill2);transition:width .35s var(--spring),background .35s}
+.ad-steps i.on{width:20px;background:var(--accent)}
+.ad-in{animation:adIn .35s var(--spring)}
+@keyframes adIn{from{opacity:0;transform:translateX(22px)}}
+.ad-q{font-size:28px;letter-spacing:-.6px;line-height:1.15;margin:6px 0 4px}
+.ad-q.sm{font-size:23px;margin-top:4px}
+.ad-lead{margin:0 0 14px;font-size:14.5px}
+.ad-search{display:flex;align-items:center;gap:10px;background:var(--surface-2);border-radius:14px;padding:11px 14px}
+.ad-search input{flex:1;border:0;background:none;outline:0;font-size:17px;min-width:0;-webkit-appearance:none;appearance:none;color:var(--text)}
+.ad-tip{font-size:13.5px;margin:12px 2px}
+.ad-lbl{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;margin:16px 2px 8px}
+.ad-hit{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;padding:8px 2px;text-align:left;cursor:pointer;border-bottom:.5px solid var(--sep);color:var(--text)}
+.ad-hit:active{background:var(--surface-2)}
+.ad-hit b{display:block;font-size:15.5px;font-weight:600}
+.ad-hit small,.ad-found small{display:block;font-size:13px;color:var(--muted)}
+.ad-plain{border:0;background:none;color:var(--accent);font-weight:600;padding:14px 2px;cursor:pointer;font-size:15px;text-align:left}
+.ad-found{display:flex;gap:12px;align-items:center;background:var(--surface-2);border-radius:16px;padding:10px 12px;margin:4px 0 14px}
+.ad-found b{font-size:16.5px}
+.ad-change{border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;font-size:15px}
+.ad-status{display:grid;gap:10px;margin-top:14px}
+.ad-status button{display:flex;gap:14px;align-items:center;border:0;text-align:left;padding:15px 16px;border-radius:18px;background:var(--surface-2);cursor:pointer;color:var(--text);transition:transform .2s var(--spring)}
+.ad-status button:active{transform:scale(.97)}
+.ad-status .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:19px;color:#fff;background:var(--c);flex:none}
+.ad-status b{display:block;font-size:17px}
+.ad-status small{font-size:13.5px;color:var(--muted)}
+.ad-other{margin-top:14px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ad-other button{border:0;background:var(--fill2);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:14px;color:var(--text)}
+.ad-grp{margin-top:18px}
+.ad-chips{display:flex;flex-wrap:wrap;gap:7px}
+.ad-chip{border:0;border-radius:999px;padding:8px 14px;background:var(--surface-2);cursor:pointer;font-size:14.5px;font-weight:500;color:var(--text);transition:transform .2s var(--spring)}
+.ad-chip:active{transform:scale(.95)}
+.ad-chip.sm{padding:6px 12px;font-size:13.5px}
+.ad-chip.sug{box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent)}
+.ad-chip.on{background:var(--accent);color:#fff;box-shadow:none}
+.ad-hint{font-size:12.5px;margin:6px 2px 0}
+.ad-card{background:var(--surface-2);border-radius:16px;padding:4px 14px}
+.ad-slide{padding:14px}
+.ad-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:6px 0}
+.ad-card .ad-row+.ad-row{border-top:.5px solid var(--sep)}
+.ad-step{display:flex;align-items:center;gap:8px}
+.ad-step button{width:36px;height:36px;border-radius:50%;border:0;background:var(--fill2);font-size:20px;cursor:pointer;color:var(--text)}
+.ad-step input,.ad-len input{width:64px;text-align:center;border:0;border-radius:10px;background:var(--surface);padding:8px 4px;font:700 17px/1 var(--round);color:var(--text)}
+.ad-len{display:flex;align-items:center;gap:6px}
+.ad-len a{color:var(--accent);text-decoration:none;font-size:14px;margin-left:6px;white-space:nowrap}
+.ad-tog{width:51px;height:31px;border-radius:16px;background:var(--fill2);position:relative;border:0;cursor:pointer;flex:none;transition:background .25s}
+.ad-tog::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left .25s var(--spring)}
+.ad-tog.on{background:var(--green)}.ad-tog.on::after{left:22px}
+.ad-big{display:flex;align-items:baseline;gap:10px}
+.ad-big b{font:800 40px/1 var(--round);color:var(--c)}
+.ad-big span{font-size:16px;font-weight:600;color:var(--c)}
+.ad-slide input[type=range]{width:100%;accent-color:var(--c);height:30px;margin:8px 0 0}
+.ad-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.ad-input{width:100%;border:0;border-radius:14px;background:var(--surface-2);padding:12px 14px;font-size:16px;color:var(--text);outline:0;resize:vertical;font-family:inherit}
+.ad-more{margin-top:20px;background:var(--surface-2);border-radius:16px;padding:2px 14px 10px}
+.ad-more summary{list-style:none;cursor:pointer;padding:13px 0 4px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.ad-more summary::-webkit-details-marker{display:none}
+.ad-more summary::after{content:"›";color:var(--muted);transition:transform .2s;font-size:22px;line-height:1}
+.ad-more[open] summary::after{transform:rotate(90deg)}
+.ad-more .ad-lbl{margin-top:12px}
+.ad-more .ad-input,.ad-more .ad-chip{background:var(--surface)}
+.ad-more .ad-chip.on{background:var(--accent)}
+.ad-mini{display:flex;align-items:center;gap:12px}.ad-mini input{flex:1;accent-color:var(--orange)}.ad-mini b{font:700 17px var(--round);min-width:32px;text-align:right}
+#addFoot{justify-content:stretch}
+.ad-save{flex:1;padding:13px;font-size:16px}
+@media (max-width:700px){.ad-bar{padding-top:max(18px,calc(env(safe-area-inset-top) + 14px))}#addBody{padding:0 16px 16px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .hidden{display:none!important}
 .hb2{display:grid;grid-template-columns:minmax(0,150px) 1fr minmax(96px,auto);gap:10px;align-items:center;padding:6px 0;font-size:14px}
@@ -836,6 +907,11 @@ nav .segi,.chips .segi{border-radius:999px;background:var(--bubble);box-shadow:i
   <div class="dlg-head"><h2>📷 Scan setup code</h2><button type="button" class="icon-btn" data-close>✕</button></div>
   <div class="dlg-body"><div class="scanwrap"><video id="scanVideo" playsinline muted></video></div><p class="sub" id="scanMsg" style="margin:12px 0 0;text-align:center"></p></div>
   <div class="dlg-foot"><button type="button" class="btn" data-close>Cancel</button></div>
+</dialog>
+<dialog id="dlgAdd" aria-label="Add a game">
+  <div class="ad-bar"><button type="button" class="icon-btn" id="addBack" aria-label="Back">‹</button><div class="ad-steps" id="addSteps"></div><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+  <div id="addBody"></div>
+  <div class="dlg-foot hidden" id="addFoot"><button type="button" class="btn primary ad-save" id="addSave">Save</button></div>
 </dialog>
 <dialog id="dlgSession">
   <form id="sessionForm" novalidate>
@@ -1321,7 +1397,7 @@ function floatFrom(el, text){
     if(mode!=='drag') return;
     const v = dy / Math.max(1, performance.now() - t0);
     let close = !cancel && (dy > 110 || (v > 0.5 && dy > 30));
-    if(close && el.dataset.dirty && el.querySelector('form') && !confirm('Close without saving your changes?')) close = false;
+    if(close && el.dataset.dirty && (el.querySelector('form') || el.dataset.guard) && !confirm('Close without saving your changes?')) close = false;
     settle(el, close);
   };
   document.addEventListener('touchend', ()=>end(false));
@@ -1468,7 +1544,7 @@ async function gameLookup(q, limit=6){
   return pages.map(p=>{
     const wd = p.pageprops?.wikibase_item||'', c = ents[wd]?.claims || {};
     const plats = [...new Set(claimIds(c,'P400').map(id=>platName(wdLabels.get(id)||'')).filter(Boolean))].sort((a,b)=>(used[b]||0)-(used[a]||0));
-    const genre = [...new Set(claimIds(c,'P136').map(id=>genreName(wdLabels.get(id)||'')).filter(Boolean))].slice(0,2).join(', ');
+    const genre = [...new Set(claimIds(c,'P136').map(id=>genreName(wdLabels.get(id)||'')).filter(x=>x && !/^video game (with|featuring|set|based)/i.test(x)))].slice(0,2).join(', ');
     return {title:p.title.replace(/\s*\((\d{4} )?video game\)$/i,''), wd, cover:p.thumbnail?.source.split('?')[0]||'', release:pickRelease(c), plats, genre};
   });
 }
@@ -1589,6 +1665,182 @@ function pickHit(i){
   $('#gfound').innerHTML = `<span>✓ Filled in cover, release date and genre</span>${h.plats.length>1 ? `<span style="margin-left:4px">Platform:</span>${h.plats.slice(0,6).map(p=>`<button type="button" class="chip ${p===el.platform.value?'on':''}" data-pickplat="${esc(p)}">${esc(p)}</button>`).join('')}` : ''}`;
 }
 
+// ---------- add a game: 1 which game · 2 where are you with it · 3 only the questions for that answer ----------
+const ADD_ST = {
+  play:{s:'Playing', ic:'▶', c:'var(--blue)', t:'Playing it now', sub:'Track hours and progress', btn:'Start playing'},
+  done:{s:'Completed', ic:'✓', c:'var(--green)', t:'Finished it', sub:'Rate it and write a one-liner', btn:'Save'},
+  back:{s:'Backlog', ic:'☰', c:'var(--gray)', t:'Want to play', sub:'Put it in your backlog', btn:'Add to backlog'},
+  drop:{s:'Dropped', ic:'✕', c:'var(--red)', t:'Gave up on it', sub:'Note why you stopped', btn:'Save'},
+  paused:{s:'Paused', ic:'❚❚', c:'var(--gray)', t:'Paused', btn:'Save'},
+  wait:{s:'Waiting for patch', ic:'⧗', c:'var(--orange)', t:'Waiting for a patch', btn:'Save'}};
+const hypeWord = v => [v>=9 ? 'Can\'t wait 🔥' : v>=7 ? 'Excited' : v>=5 ? 'Curious' : 'Meh', 'var(--orange)'];
+const TIER_C = {t10:'var(--gold)', t9:'var(--green)', t8:'var(--blue)', t7:'var(--teal)', t6:'var(--orange)', t0:'var(--red)'};
+const ratingWord = v => { const t = tier(v); return [t[2], TIER_C[t[1]]]; };
+let AD = null, addSeq = 0, addTimer = null;
+function openAdd(preset={}){
+  AD = {step:0, presetSt:preset.st||null, st:preset.st||null, q:'', hits:[], mine:[], game:null, plat:'', own:true, hype:7, hypeTouched:false, hours:0, rating:8, worth:'', notes:'', why:'',
+    hltb:'', dateMode:'today', date:todayISO(), credits:'Yes', genre:'', release:'', focus:'', replay:false, recurring:false, platinum:'', thoughts:'', moreOpen:false};
+  $('#dlgAdd').showModal(); drawAdd(false);
+  $('#addQ')?.focus();
+}
+function drawAdd(anim=true){
+  const A = AD;
+  $('#addBack').style.visibility = A.step && A.step<3 ? '' : 'hidden';
+  $('#addSteps').innerHTML = [0,1,2].map(i=>`<i class="${i===A.step?'on':''}"></i>`).join('');
+  $('#dlgAdd').dataset.guard = A.step===2 ? '1' : '';
+  let h = '';
+  if(A.step===0){
+    h = `<h2 class="ad-q">Which game?</h2><p class="sub ad-lead">Search, and the cover, platforms, genre and release date fill in for you.</p>
+      <div class="ad-search"><span aria-hidden="true">🔍</span><input id="addQ" type="search" placeholder="Search games" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" value="${esc(A.q)}"></div>
+      <div id="addRes">${addResults()}</div>`;
+  } else if(A.step===1){
+    h = addFound() + `<h2 class="ad-q">Where are you with it?</h2><div class="ad-status">${['play','done','back','drop'].map(k=>{ const s = ADD_ST[k]; return `<button type="button" data-adst="${k}" style="--c:${s.c}"><span class="ic">${s.ic}</span><span><b>${s.t}</b><small>${s.sub}</small></span></button>`; }).join('')}</div>
+      <div class="ad-other">Something else:<button type="button" data-adst="paused">❚❚ Paused</button><button type="button" data-adst="wait">⧗ Waiting for a patch</button></div>`;
+  } else h = addFound() + addDetails();
+  $('#addBody').innerHTML = `<div class="${anim ? 'ad-in' : ''}">${h}</div>`;
+  $('#addFoot').classList.toggle('hidden', A.step!==2);
+  if(A.step===2) $('#addSave').textContent = ADD_ST[A.st].btn;
+}
+function addResults(){
+  const A = AD, q = A.q.trim();
+  if(q.length<2) return `<p class="sub ad-tip">Can't find a game? You can always add it by name.</p>`;
+  const mine = A.mine.length ? `<div class="ad-lbl">Already in your log</div>${A.mine.map(g=>`<button type="button" class="ad-hit" data-adown="${g.id}">${cover(g,'sm')}<span><b>${esc(g.title)}</b><small>${esc(g.status)}${yearSpan(g) ? ' · '+esc(yearSpan(g)) : ''}</small></span></button>`).join('')}<div class="ad-lbl">New game</div>` : '';
+  const hits = A.hits==null ? '<p class="sub ad-tip">Searching…</p>' : A.hits==='offline' ? '<p class="sub ad-tip">Search needs an internet connection. You can still add it by name.</p>'
+    : A.hits.length ? A.hits.map((x,i)=>`<button type="button" class="ad-hit" data-adhit="${i}"><span class="cover sm" style="--h:${hueOf(x.title)}"><span class="ini">${initials(x.title)}</span>${x.cover ? `<img src="${esc(x.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span><span><b>${esc(x.title)}</b><small>${esc([relText(x.release), x.plats.slice(0,4).join(', ')].filter(Boolean).join(' · '))}</small></span></button>`).join('')
+    : '<p class="sub ad-tip">Nothing found online.</p>';
+  return mine + hits + `<button type="button" class="ad-plain" data-adplain>+ Add “${esc(q)}” without search</button>`;
+}
+function addSearch(){
+  const A = AD, q = A.q.trim(), seq = ++addSeq; clearTimeout(addTimer);
+  A.mine = q.length>=2 ? db.games.filter(g=>norm(g.title).includes(norm(q))).slice(0,3) : [];
+  A.hits = null; $('#addRes').innerHTML = addResults();
+  if(q.length<2) return;
+  addTimer = setTimeout(async ()=>{
+    try{ const r = await gameLookup(searchTitle(q)); if(seq===addSeq && AD===A){ A.hits = r; $('#addRes').innerHTML = addResults(); } }
+    catch(e){ if(seq===addSeq && AD===A){ A.hits = 'offline'; $('#addRes').innerHTML = addResults(); } }
+  }, 350);
+}
+const addFound = () => { const g = AD.game; return `<div class="ad-found">${cover({id:'', title:g.title, cover:g.cover}, 'sm')}<div style="min-width:0;flex:1"><b>${esc(g.title)}</b><small>${esc([relText(g.release), (g.genre||'').split(',')[0]].filter(Boolean).join(' · ') || 'Added by name')}</small></div><button type="button" class="ad-change" data-adgo="0">Change</button></div>`; };
+const addToggle = key => `<button type="button" class="ad-tog ${AD[key]?'on':''}" data-adtog="${key}" role="switch" aria-checked="${!!AD[key]}"></button>`;
+function addDetails(){
+  const A = AD, g = A.game, st = A.st, S = ADD_ST[st], gp = g.plats||[];
+  const chip = (key, v, label, sug) => `<button type="button" class="ad-chip ${A[key]===v ? 'on' : sug ? 'sug' : ''}" data-adset="${key}" data-v="${esc(v)}">${esc(label||v)}</button>`;
+  const opts = [...PLAT_OPTS, ...gp.filter(p=>!PLAT_OPTS.includes(p)).slice(0,2)]; if(A.plat && !opts.includes(A.plat)) opts.push(A.plat);
+  let h = `<h2 class="ad-q sm"><span style="color:${S.c}">${S.ic}</span> ${S.t}</h2>
+    <div class="ad-grp"><div class="ad-lbl">Platform</div><div class="ad-chips">${opts.map(p=>chip('plat', p, p, gp.includes(p))).join('')}<button type="button" class="ad-chip" data-adother>Other…</button></div>${gp.length ? '<p class="sub ad-hint">Outlined: it came out there</p>' : ''}</div>`;
+  const dateRow = label => `<div class="ad-grp"><div class="ad-lbl">${label}</div><div class="ad-chips">${chip('dateMode','today','Today')}${chip('dateMode','yesterday','Yesterday')}${chip('dateMode','pick','Pick a date…')}</div>${A.dateMode==='pick' ? `<input type="date" class="ad-input" style="margin-top:8px" data-adin="date" value="${A.date}" max="${todayISO()}">` : ''}</div>`;
+  const hoursRow = label => `<div class="ad-row"><span>⏱ ${label}</span><span class="ad-step"><button type="button" data-adh="-1" aria-label="One hour less">−</button><input type="number" inputmode="decimal" min="0" step="0.5" data-adin="hours" value="${A.hours}" aria-label="${label}"><button type="button" data-adh="1" aria-label="One hour more">+</button></span></div>`;
+  const lenRow = `<div class="ad-row"><span>⌛ Length</span><span class="ad-len"><input type="number" inputmode="decimal" min="0" step="0.5" placeholder="?" data-adin="hltb" value="${A.hltb}" aria-label="Length in hours"><span>h</span><a href="${hltbUrl({title:g.title})}" target="_blank" rel="noopener">Look up ↗</a></span></div>`;
+  const slider = (key, label, words) => { const v = A[key], w = words(v); return `<div class="ad-grp"><div class="ad-lbl">${label}</div><div class="ad-card ad-slide" style="--c:${w[1]}"><div class="ad-big"><b data-adval="${key}">${fmt1(v)}</b><span data-adword="${key}">${w[0]}</span></div><input type="range" min="0" max="10" step="0.5" value="${v}" data-adrange="${key}" aria-label="${label}"><div class="ad-ends"><span>0</span><span>10</span></div></div></div>`; };
+  const ri = relInfo(g.release);
+  if(st==='back' || st==='wait'){
+    h += `<div class="ad-grp ad-card"><div class="ad-row"><span>🛒 I own it</span>${addToggle('own')}</div>${lenRow}${g.release ? `<div class="ad-row"><span>📅 Release</span><span>${esc(relText(g.release))}${ri?.future ? ` · <b>${esc(ri.short)}</b>` : ''}</span></div>` : ''}</div>`;
+    h += slider('hype', 'How excited are you?', hypeWord);
+  }
+  if(st==='play' || st==='paused'){
+    h += dateRow('Started');
+    h += `<div class="ad-grp ad-card">${hoursRow('Hours so far')}${lenRow}</div>`;
+    h += slider('hype', 'How excited are you?', hypeWord);
+  }
+  if(st==='done' || st==='drop'){
+    h += dateRow(st==='done' ? 'Finished' : 'Stopped');
+    h += `<div class="ad-grp ad-card">${hoursRow('Hours played')}</div>`;
+  }
+  if(st==='done'){
+    h += slider('rating', 'Your rating', ratingWord);
+    h += `<div class="ad-grp"><div class="ad-lbl">Worth your time?</div><div class="ad-chips">${['Hell yes','Yes','Meh','No'].map(v=>chip('worth', v)).join('')}</div></div>
+      <div class="ad-grp"><div class="ad-lbl">In one line</div><textarea class="ad-input" rows="2" data-adin="notes" placeholder="What stuck with you?">${esc(A.notes)}</textarea></div>`;
+  }
+  if(st==='drop') h += `<div class="ad-grp"><div class="ad-lbl">Why did you stop?</div><textarea class="ad-input" rows="2" data-adin="why" placeholder="Too grindy, lost interest…">${esc(A.why)}</textarea></div>`;
+  return h + addMore();
+}
+function addMore(){
+  const A = AD, st = A.st, kind = trophyKind({platform:A.plat});
+  const chips = (key, opts, labels={}) => `<div class="ad-chips">${opts.map(v=>`<button type="button" class="ad-chip sm ${A[key]===v ? 'on' : ''}" data-adset="${key}" data-v="${esc(v)}" data-untap>${esc(labels[v]||v)}</button>`).join('')}</div>`;
+  const row = (label, inner) => `<div class="ad-mrow"><div class="ad-lbl">${label}</div>${inner}</div>`;
+  const YN4 = ['Hell yes','Yes','Kinda','No'];
+  let h = '';
+  if(st==='done'){
+    h += row('Blown away?', chips('blownAway', YN4)) + row('Stunner?', chips('stunner', YN4)) + row('Bummer?', chips('bummer', YN4))
+      + row('Too long?', chips('tooLong', ['No','A bit','Yes'])) + row('Too short?', chips('tooShort', ['No','A bit','Yes'])) + row('Rolled credits?', chips('credits', ['Yes','Sort of','No']));
+    if(kind) h += row(kind==='plat' ? '🏆 Platinum trophy' : '🏅 All achievements', chips('platinum', ['Yes','No'], {Yes:kind==='plat' ? 'Got it 🏆' : 'Got them all', No:'Didn\'t'}));
+    h += row('How excited were you before playing?', `<div class="ad-mini"><input type="range" min="0" max="10" step="0.5" value="${A.hype}" data-adrange="hype" aria-label="Excitement before playing"><b data-adval="hype">${A.hypeTouched ? fmt1(A.hype) : '—'}</b></div>`);
+    h += row('Full thoughts (saved to your Journal)', `<textarea class="ad-input" rows="4" data-adin="thoughts">${esc(A.thoughts)}</textarea>`);
+  }
+  if((st==='play' || st==='paused') && kind) h += row(kind==='plat' ? '🏆 Platinum trophy' : '🏅 All achievements', chips('platinum', ['Hunting'], {Hunting:'Going for it'}));
+  h += row('Story or gameplay?', chips('focus', ['Story','Gameplay','Both']));
+  h += row('Genre', `<input class="ad-input" data-adin="genre" value="${esc(A.genre)}">`);
+  h += row('Release date', `<input class="ad-input" data-adin="release" value="${esc(A.release)}" placeholder="2026-11-19, 2027 or TBA">`);
+  if(st!=='back' && st!=='wait') h += `<div class="ad-row"><span>↺ I've played it before (replay)</span>${addToggle('replay')}</div>`;
+  h += `<div class="ad-row"><span>↻ I keep coming back to it (like Mario Kart)</span>${addToggle('recurring')}</div>`;
+  return `<details class="ad-more"${A.moreOpen ? ' open' : ''}><summary>More details</summary>${h}</details>`;
+}
+function addRedraw(){ const sc = $('#dlgAdd').scrollTop; drawAdd(false); $('#dlgAdd').scrollTop = sc; }
+function addPick(game){
+  const A = AD;
+  A.game = game; A.genre = game.genre||''; A.release = game.release||'';
+  const known = (game.plats||[]).filter(p=>PLAT_OPTS.includes(p));
+  A.plat = known.length===1 ? known[0] : '';
+  if(relInfo(game.release)?.future) A.own = false;
+  A.step = A.presetSt ? 2 : 1; drawAdd(); $('#dlgAdd').scrollTop = 0;
+}
+$('#dlgAdd').addEventListener('input', e=>{
+  const t = e.target, A = AD; if(!A) return;
+  if(t.id==='addQ'){ A.q = t.value; addSearch(); return; }
+  if(t.dataset.adin){ A[t.dataset.adin] = t.value; return; }
+  if(t.dataset.adrange){
+    const k = t.dataset.adrange, v = +t.value; A[k] = v; if(k==='hype') A.hypeTouched = true;
+    const w = (k==='rating' ? ratingWord : hypeWord)(v);
+    $('#dlgAdd').querySelectorAll(`[data-adval="${k}"]`).forEach(x=>x.textContent = fmt1(v));
+    $('#dlgAdd').querySelectorAll(`[data-adword="${k}"]`).forEach(x=>x.textContent = w[0]);
+    t.closest('.ad-slide')?.style.setProperty('--c', w[1]);
+  }
+});
+$('#dlgAdd').addEventListener('keydown', e=>{ if(e.target.id==='addQ' && e.key==='Enter'){ e.preventDefault(); const b = $('#addRes [data-adhit], #addRes [data-adown]'); if(b) b.click(); } });
+$('#dlgAdd').addEventListener('toggle', e=>{ if(e.target.classList?.contains('ad-more') && AD) AD.moreOpen = e.target.open; }, true);
+$('#dlgAdd').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b || !AD) return; const A = AD, d = b.dataset;
+  if(b.id==='addBack'){ A.step = A.step===2 ? (A.presetSt ? 0 : 1) : 0; drawAdd(); return; }
+  if(b.id==='addSave') return saveAdd();
+  if(d.adhit){ const x = A.hits[+d.adhit]; if(x) addPick({...x}); return; }
+  if(d.adown){ $('#dlgAdd').close(); openDetail(d.adown); return; }
+  if(d.adplain!==undefined){ addPick({title:A.q.trim(), cover:'', plats:[], genre:'', release:''}); return; }
+  if(d.adgo){ A.step = +d.adgo; drawAdd(); setTimeout(()=>$('#addQ')?.focus(), 50); return; }
+  if(d.adst){ A.st = d.adst; A.step = 2; drawAdd(); $('#dlgAdd').scrollTop = 0; return; }
+  if(d.adset){ A[d.adset] = d.untap!==undefined && A[d.adset]===d.v ? '' : d.v; addRedraw(); return; }
+  if(d.adtog){ A[d.adtog] = !A[d.adtog]; addRedraw(); return; }
+  if(d.adh){ A.hours = Math.max(0, Math.round(((+A.hours||0) + (+d.adh))*2)/2); const i = $('#dlgAdd [data-adin="hours"]'); if(i) i.value = A.hours; return; }
+  if(d.adother!==undefined){ const p = (prompt('Which platform?', A.plat && !PLAT_OPTS.includes(A.plat) ? A.plat : '')||'').trim(); if(p){ A.plat = p; addRedraw(); } return; }
+});
+function saveAdd(){
+  const A = AD, g0 = A.game, st = A.st, status = ADD_ST[st].s;
+  if(!g0 || !g0.title.trim()) return;
+  const day = A.dateMode==='today' ? todayISO() : A.dateMode==='yesterday' ? isoOf(addDays(new Date(), -1)) : (A.date || todayISO());
+  const hrs = Math.max(0, Math.round(parseFloat(String(A.hours).replace(',','.'))*100)/100 || 0);
+  let rel = String(A.release||'').trim();
+  if(/^tba$/i.test(rel)) rel = 'TBA'; else if(rel && !RELEASE_RE.test(rel)){ const dd = new Date(rel); rel = isNaN(dd) ? '' : isoOf(dd); }
+  const len = parseFloat(String(A.hltb).replace(',','.'));
+  const g = {...BLANK, id:uid('g'), runs:[], title:g0.title.trim(), status, platform:A.plat, genre:String(A.genre||'').trim(), release:rel, owned:!!A.own,
+    cover:g0.cover||'', coverTried:!!g0.cover, wd:g0.wd||'', metaTried:!!g0.wd, hltb:len>0 ? Math.round(len*10)/10 : null,
+    excitement:(st==='done' || st==='drop') ? (A.hypeTouched ? A.hype : null) : A.hype, focus:A.focus||'', replay:!!A.replay, recurring:!!A.recurring, hoursByYear:{}};
+  if(st==='play' || st==='paused'){ g.startedAt = day; g.hoursByYear = {[THIS_YEAR]:hrs}; if(A.platinum==='Hunting') g.platinum = 'Hunting'; }
+  if(st==='done' || st==='drop'){ g.finishedAt = day; g.hoursByYear = {[+day.slice(0,4)]:hrs}; }
+  if(st==='done'){
+    Object.assign(g, {rating:A.rating, worthIt:A.worth, notes:String(A.notes||'').trim(), credits:A.credits||'', blownAway:A.blownAway||'', stunner:A.stunner||'', bummer:A.bummer||'', tooLong:A.tooLong||'', tooShort:A.tooShort||''});
+    if(A.platinum==='Yes' || A.platinum==='No'){ g.platinum = A.platinum; if(A.platinum==='Yes') g.platinumAt = day; }
+  }
+  if(st==='drop') g.reasonDropped = String(A.why||'').trim();
+  db.games.push(g);
+  const thoughts = String(A.thoughts||'').trim();
+  if(thoughts) db.journal.unshift({id:uid('j'), game:g.title, gameId:g.id, text:thoughts, date:todayISO()});
+  if(hasPlat(g)) shineId = g.id;
+  AD = null; $('#dlgAdd').close();
+  save(st==='back' ? `Added ${g.title} to your backlog 📚` : st==='play' ? `Now playing: ${g.title} 🎮` : st==='done' ? `Logged ${g.title} 🎉` : `Saved ${g.title}`);
+  if(!g.cover) queueCovers([g]);
+  if(!g.wd) queueMeta([g]);
+  setTimeout(()=>openDetail(g.id), 260);
+}
+
 function paintCover(g){ document.querySelectorAll(`[data-cover="${g.id}"]`).forEach(el=>{ el.querySelector('img')?.remove(); if(g.cover) el.insertAdjacentHTML('beforeend',`<img src="${esc(g.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`); }); }
 let coverQueue = [], coverRunning = 0;
 function queueCovers(games){
@@ -1694,7 +1946,7 @@ function renderWelcome(){
       <div class="opt"><h2>✨ Starting fresh?</h2><p class="sub">Log a game you're playing or have finished, or bring in a backup file you exported earlier.</p>
         <div class="row-flex"><button class="btn primary" id="welcomeAdd">+ Log a game</button><button class="btn" data-act="import">Import a backup</button></div></div>
     </div></div>`;
-  $('#welcomeAdd').onclick = ()=>openForm(null);
+  $('#welcomeAdd').onclick = ()=>openAdd();
 }
 function render(){
   const ms = lastView===state.view ? snapMotion() : null;
@@ -2059,7 +2311,7 @@ function renderBacklog(){
     ? (back.length ? `<p class="sub" style="margin:-8px 0 12px">Drag games (or use ▲ ▼) to set what you'll play next. The top games show up under “Up next” on the dashboard.</p><div class="queue" data-dnd>${backlogOrdered().map(qrow).join('')}</div>` : '<div class="empty">Your backlog is empty.</div>')
     : (groups.map(([p,gs])=>`<div class="bl-group"><h3>${p==='Other'?'Other':plat(p)} · ${gs.length}</h3><div class="cards">${gs.map(card).join('')}</div></div>`).join('') || '<div class="empty">Your backlog is empty.</div>')}
   ${extra.map(([l,gs])=>`<div class="bl-group"><h3>${esc(l)} · ${gs.length}</h3><div class="cards">${gs.map(card).join('')}</div></div>`).join('')}`;
-  $('#btnAddBacklog').onclick = ()=>openForm(null,{status:'Backlog',year:null});
+  $('#btnAddBacklog').onclick = ()=>openAdd({st:'back'});
 }
 
 function renderJournal(){
@@ -3136,8 +3388,8 @@ document.addEventListener('click', e=>{
   if(d.mode){ applyTheme(d.mode, true); return; }
   if(d.open){ openDetail(d.open); return; }
 });
-$('#btnLog').onclick = ()=>openForm(null);
-$('#fabLog').onclick = ()=>openForm(null);
+$('#btnLog').onclick = ()=>openAdd();
+$('#fabLog').onclick = ()=>openAdd();
 
 // ---------- data menu ----------
 function download(name, text, type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }

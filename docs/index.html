@@ -798,6 +798,24 @@ nav .segi,.chips .segi{border-radius:999px;background:var(--bubble);box-shadow:i
 .dactlist button:first-child{border-top:0}
 .dactlist .del{color:var(--red)}
 @media (max-width:700px){#detBody section,#detBody .dsec{padding:0 16px}.dstrip{margin:2px 16px 0}}
+/* release date control, year picker, session and show windows */
+.ad-rel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ad-rel small{font-size:12.5px;color:var(--muted)}
+.ad-mrow .ad-rel{justify-content:flex-start}
+.ad-relrow{flex-wrap:wrap}
+.ad-soon{color:var(--orange);font-weight:600;font-size:13px}
+dialog input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;min-height:38px;font-family:inherit}
+.ad-date-full{display:block;width:100%;margin-top:10px;padding:10px 14px;background:var(--surface-2)}
+.ad-pad{padding:0 22px 22px;flex:1 0 auto}
+.ad-gchip{display:inline-flex;align-items:center;gap:8px;padding:4px 13px 4px 4px;max-width:100%}
+.ad-gchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-gchip .cover.xs{width:24px;border-radius:6px}
+#dlgSession,#dlgShowSearch{width:min(520px,94vw)}
+#dlgShow{width:min(680px,94vw)}
+#showBody{position:relative;padding-bottom:26px}
+#showResults .poster{cursor:pointer}
+.yearrow{display:flex;margin-bottom:-8px}
+@media (max-width:700px){.ad-pad{padding:0 16px 16px}.yearrow{margin-bottom:-4px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .hidden{display:none!important}
 .hb2{display:grid;grid-template-columns:minmax(0,150px) 1fr minmax(96px,auto);gap:10px;align-items:center;padding:6px 0;font-size:14px}
@@ -842,7 +860,7 @@ nav .segi,.chips .segi{border-radius:999px;background:var(--bubble);box-shadow:i
       <div class="swatches" id="swatches"></div>
       <hr>
       <p id="saveNote">Everything is saved automatically in this browser.</p>
-      <p style="opacity:.7">Version 2026-12-02 13:21</p>
+      <p style="opacity:.7">Version 2026-12-02 13:39</p>
     </div>
   </details>
   <input type="file" id="fileImport" accept=".json,application/json" class="hidden">
@@ -896,13 +914,11 @@ nav .segi,.chips .segi{border-radius:999px;background:var(--bubble);box-shadow:i
 </dialog>
 <datalist id="dlGames"></datalist>
 
-<dialog id="dlgShowSearch">
-  <div class="dlg-head"><h2>Add a show</h2><button type="button" class="icon-btn" data-close>✕</button></div>
-  <div class="dlg-body">
-    <form class="row-flex" id="showSearch"><input name="q" placeholder="Search for a TV show or anime…"><button class="btn primary">Search</button></form>
-    <p class="sub" style="font-size:12px;margin-top:8px">Show info and episode lengths come from TVmaze.</p>
-    <div class="pick-grid" id="showResults"></div>
-  </div>
+<dialog id="dlgShowSearch" aria-label="Add a show">
+  <div class="ad-bar"><span style="width:36px"></span><div class="ed-title">Add a show</div><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+  <div class="ad-pad"><h2 class="ad-q">Which show?</h2><p class="sub ad-lead">Episodes and their lengths come from TVmaze, so your hours are worked out for you.</p>
+    <div class="ad-search"><span aria-hidden="true">🔍</span><input id="showQ" type="search" placeholder="Search TV shows and anime" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
+    <div id="showResults"></div></div>
 </dialog>
 
 <dialog id="dlgWrap">
@@ -955,17 +971,10 @@ nav .segi,.chips .segi{border-radius:999px;background:var(--bubble);box-shadow:i
   <div id="editBody"></div>
   <div class="dlg-foot" id="editFoot"><button type="button" class="btn primary ad-save" id="editSave">Save</button></div>
 </dialog>
-<dialog id="dlgSession">
-  <form id="sessionForm" novalidate>
-    <div class="dlg-head"><h2>Log a session</h2><button type="button" class="icon-btn" data-close>✕</button></div>
-    <div class="dlg-body"><div class="form">
-      <label class="span-4">Game<select name="game"></select></label>
-      <label class="span-2">When<input type="date" name="date"></label>
-      <label class="span-2">How long (hours)<input type="number" name="h" min="0" step="0.25" inputmode="decimal" placeholder="e.g. 1.5"></label>
-      <div class="span-4" id="sessChips"><button type="button" class="chip" data-sessh="0.5">30 min</button><button type="button" class="chip" data-sessh="1">1h</button><button type="button" class="chip" data-sessh="1.5">1.5h</button><button type="button" class="chip" data-sessh="2">2h</button><button type="button" class="chip" data-sessh="3">3h</button><button type="button" class="chip" data-sessh="4">4h</button></div>
-    </div></div>
-    <div class="dlg-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Log session</button></div>
-  </form>
+<dialog id="dlgSession" aria-label="Log a session" data-guard="1">
+  <div class="ad-bar"><span style="width:36px"></span><div class="ed-title">Log a session</div><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+  <div id="sessBody" class="ad-pad"></div>
+  <div class="dlg-foot"><button type="button" class="btn primary ad-save" id="sessSave">Log session</button></div>
 </dialog>
 
 <dialog id="dlgSync">
@@ -1007,29 +1016,10 @@ nav .segi,.chips .segi{border-radius:999px;background:var(--bubble);box-shadow:i
   </form>
 </dialog>
 
-<dialog id="dlgShow">
-  <form id="showForm" novalidate>
-    <div class="det-hero" id="showHero"></div>
-    <div class="dlg-body">
-      <div class="form">
-        <div class="sec">Where are you?</div>
-        <label class="span-2" id="progSeasonWrap">Season<select name="season"></select></label>
-        <label class="span-2" id="progEpWrap">Last episode watched<input name="ep" type="number" min="0" step="1"></label>
-        <div class="hint" style="display:block" id="progHint"></div>
-        <div class="sec">Your take</div>
-        <label>Status<select name="status"></select></label>
-        <label>Rating (0–10)<input name="rating" type="number" min="0" max="10" step="0.1"></label>
-        <label>Watch-through<select name="rewatch"></select></label>
-        <label>Where you watch it<input name="where" list="dl-where" autocomplete="off"><datalist id="dl-where"><option value="Netflix"><option value="Crunchyroll"><option value="Disney+"><option value="Prime Video"><option value="HBO Max"><option value="Apple TV+"></datalist></label>
-        <label class="span-4">Notes<textarea name="notes" rows="3"></textarea></label>
-        <div class="sec">Watch history (per year)</div>
-        <div class="span-4"><p class="sub" style="font-size:12.5px;margin:0 0 4px">For each year: the episode you had reached by the end of that year. Hours per year are worked out from this.</p><p class="sub" id="pastRunsNote" style="font-size:12.5px;margin:0 0 4px"></p>
-          <table class="logtable"><thead><tr><th>Year</th><th>Up to episode #</th><th>Hours that year</th><th></th></tr></thead><tbody id="logRows"></tbody></table>
-          <button type="button" class="btn small" id="logAdd" style="margin-top:8px">+ Add year</button></div>
-      </div>
-    </div>
-    <div class="dlg-foot"><button type="button" class="btn danger left" id="showDelete">Delete</button><button type="button" class="btn" id="showRefresh">↻ Update episodes</button><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Save</button></div>
-  </form>
+<dialog id="dlgShow" aria-label="Show" data-guard="1">
+  <div class="det-xw"><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+  <div id="showBody"></div>
+  <div class="dlg-foot"><button type="button" class="btn primary ad-save" id="showSave">Save</button></div>
 </dialog>
 
 <div id="tip"></div>
@@ -1715,6 +1705,11 @@ function pickHit(i){
 }
 
 // ---------- add a game: 1 which game · 2 where are you with it · 3 only the questions for that answer ----------
+// release date control: a date picker, plus "No date yet"; a known year or month shows as a hint
+function relControl(k, v){
+  const full = /^\d{4}-\d{2}-\d{2}$/.test(v||''), part = !!v && !full && v!=='TBA';
+  return `<span class="ad-rel"><input type="date" class="ad-date" data-${k}in="release" value="${full ? v : ''}" aria-label="Release date">${part ? `<small>${esc(relText(v))} so far</small>` : ''}<button type="button" class="ad-chip sm ${v==='TBA' ? 'on' : ''}" data-${k}set="release" data-v="TBA" data-untap>No date yet</button></span>`;
+}
 const ADD_ST = {
   play:{s:'Playing', ic:'▶', c:'var(--blue)', t:'Playing it now', sub:'Track hours and progress', btn:'Start playing'},
   done:{s:'Completed', ic:'✓', c:'var(--green)', t:'Finished it', sub:'Rate it and write a one-liner', btn:'Save'},
@@ -1781,9 +1776,9 @@ function addDetails(){
   const hoursRow = label => `<div class="ad-row"><span>⏱ ${label}</span><span class="ad-step"><button type="button" data-adh="-1" aria-label="One hour less">−</button><input type="number" inputmode="decimal" min="0" step="0.5" data-adin="hours" value="${A.hours}" aria-label="${label}"><button type="button" data-adh="1" aria-label="One hour more">+</button></span></div>`;
   const lenRow = `<div class="ad-row"><span>⌛ Length</span><span class="ad-len"><input type="number" inputmode="decimal" min="0" step="0.5" placeholder="?" data-adin="hltb" value="${A.hltb}" aria-label="Length in hours"><span>h</span><a href="${hltbUrl({title:g.title})}" target="_blank" rel="noopener">Look up ↗</a></span></div>`;
   const slider = (key, label, words) => { const v = A[key], w = words(v); return `<div class="ad-grp"><div class="ad-lbl">${label}</div><div class="ad-card ad-slide" style="--c:${w[1]}"><div class="ad-big"><b data-adval="${key}">${fmt1(v)}</b><span data-adword="${key}">${w[0]}</span></div><input type="range" min="0" max="10" step="0.5" value="${v}" data-adrange="${key}" aria-label="${label}"><div class="ad-ends"><span>0</span><span>10</span></div></div></div>`; };
-  const ri = relInfo(g.release);
+  const ri = relInfo(A.release);
   if(st==='back' || st==='wait'){
-    h += `<div class="ad-grp ad-card"><div class="ad-row"><span>🛒 I own it</span>${addToggle('own')}</div>${lenRow}${g.release ? `<div class="ad-row"><span>📅 Release</span><span>${esc(relText(g.release))}${ri?.future ? ` · <b>${esc(ri.short)}</b>` : ''}</span></div>` : ''}</div>`;
+    h += `<div class="ad-grp ad-card"><div class="ad-row"><span>🛒 I own it</span>${addToggle('own')}</div>${lenRow}<div class="ad-row ad-relrow"><span>📅 Release${ri?.future ? ` <b class="ad-soon">${esc(ri.short)}</b>` : ''}</span>${relControl('ad', A.release)}</div></div>`;
     h += slider('hype', 'How excited are you?', hypeWord);
   }
   if(st==='play' || st==='paused'){
@@ -1819,7 +1814,7 @@ function addMore(){
   if((st==='play' || st==='paused') && kind) h += row(kind==='plat' ? '🏆 Platinum trophy' : '🏅 All achievements', chips('platinum', ['Hunting'], {Hunting:'Going for it'}));
   h += row('Story or gameplay?', chips('focus', ['Story','Gameplay','Both']));
   h += row('Genre', `<input class="ad-input" data-adin="genre" value="${esc(A.genre)}">`);
-  h += row('Release date', `<input class="ad-input" data-adin="release" value="${esc(A.release)}" placeholder="2026-11-19, 2027 or TBA">`);
+  if(st!=='back' && st!=='wait') h += row('Release date', relControl('ad', A.release));
   if(st!=='back' && st!=='wait') h += `<div class="ad-row"><span>↺ I've played it before (replay)</span>${addToggle('replay')}</div>`;
   h += `<div class="ad-row"><span>↻ I keep coming back to it (like Mario Kart)</span>${addToggle('recurring')}</div>`;
   return `<details class="ad-more"${A.moreOpen ? ' open' : ''}><summary>More details</summary>${h}</details>`;
@@ -1845,6 +1840,7 @@ $('#dlgAdd').addEventListener('input', e=>{
     t.closest('.ad-slide')?.style.setProperty('--c', w[1]);
   }
 });
+$('#dlgAdd').addEventListener('change', e=>{ if(AD && e.target.dataset.adin==='release'){ AD.release = e.target.value; addRedraw(); } });
 $('#dlgAdd').addEventListener('keydown', e=>{ if(e.target.id==='addQ' && e.key==='Enter'){ e.preventDefault(); const b = $('#addRes [data-adhit], #addRes [data-adown]'); if(b) b.click(); } });
 $('#dlgAdd').addEventListener('toggle', e=>{ if(e.target.classList?.contains('ad-more') && AD) AD.moreOpen = e.target.open; }, true);
 $('#dlgAdd').addEventListener('click', e=>{
@@ -1941,7 +1937,7 @@ function drawEdit(){
   if(done || drop || E.rating!=null) h += slider('rating', 'Your rating', ratingWord, 'Add a rating');
   if(done) h += grp('Worth your time?', chips('worthIt', ['Hell yes','Yes','Meh','No'])) + grp('In one line', `<textarea class="ad-input" rows="2" data-edin="notes" placeholder="What stuck with you?">${esc(E.notes)}</textarea>`);
   if(drop) h += grp('Why did you stop?', `<textarea class="ad-input" rows="2" data-edin="reasonDropped" placeholder="Too grindy, lost interest…">${esc(E.reasonDropped)}</textarea>`);
-  h += grp(waiting ? 'Before you play' : 'Before playing', `<div class="ad-card">${row('🛒 I own it', tog('owned'))}${row('⌛ Length', `<span class="ad-len"><input type="number" inputmode="decimal" min="0" step="0.5" placeholder="?" data-edin="hltb" value="${E.hltb}" aria-label="Length in hours"><span>h</span><a href="${hltbUrl({title:E.title, hltbId:byId(E.id)?.hltbId})}" target="_blank" rel="noopener">Look up ↗</a></span>`)}</div>`);
+  h += grp(waiting ? 'Before you play' : 'Before playing', `<div class="ad-card">${row('🛒 I own it', tog('owned'))}${row('⌛ Length', `<span class="ad-len"><input type="number" inputmode="decimal" min="0" step="0.5" placeholder="?" data-edin="hltb" value="${E.hltb}" aria-label="Length in hours"><span>h</span><a href="${hltbUrl({title:E.title, hltbId:byId(E.id)?.hltbId})}" target="_blank" rel="noopener">Look up ↗</a></span>`)}${waiting ? `<div class="ad-row ad-relrow"><span>📅 Release</span>${relControl('ed', E.release)}</div>` : ''}</div>`);
   h += slider('excitement', waiting ? 'How excited are you?' : 'How excited were you before playing?', hypeWord, waiting ? 'Add how excited you are' : 'Add how excited you were');
   const YN4 = ['Hell yes','Yes','Kinda','No'];
   let m = '';
@@ -1954,7 +1950,7 @@ function drawEdit(){
   if(done || drop) m += mrow('Over the course of', `<input class="ad-input" data-edin="duration" value="${esc(E.duration)}" placeholder="Worked out from the dates">`);
   m += mrow('Story or gameplay?', chips('focus', ['Story','Gameplay','Both']));
   m += mrow('Genre', `<input class="ad-input" data-edin="genre" value="${esc(E.genre)}">`);
-  m += mrow('Release date', `<input class="ad-input" data-edin="release" value="${esc(E.release)}" placeholder="2026-11-19, 2027 or TBA">`);
+  if(!waiting) m += mrow('Release date', relControl('ed', E.release));
   if(!E.recurring) m += mrow('Name for this playthrough', `<input class="ad-input" data-edin="label" value="${esc(E.label)}" placeholder="For example: + DLC, or Shiny hunt">`);
   m += `<div class="ad-row"><span>↺ I've played it before (replay)</span>${tog('replay')}</div><div class="ad-row"><span>↻ I keep coming back to it (like Mario Kart)</span>${tog('recurring')}</div>`;
   m += mrow('Full thoughts (saved to your Journal)', `<textarea class="ad-input" rows="5" data-edin="thoughts">${esc(E.thoughts)}</textarea>`);
@@ -1979,6 +1975,7 @@ $('#dlgEdit').addEventListener('input', e=>{
     t.closest('.ad-slide')?.style.setProperty('--c', w[1]);
   }
 });
+$('#dlgEdit').addEventListener('change', e=>{ if(ED && e.target.dataset.edin==='release'){ ED.release = e.target.value; editRedraw(); } });
 $('#dlgEdit').addEventListener('toggle', e=>{ if(e.target.classList?.contains('ad-more') && ED) ED.moreOpen = e.target.open; }, true);
 $('#dlgEdit').addEventListener('click', e=>{
   const b = e.target.closest('button'); if(!b || !ED) return; const E = ED, d = b.dataset;
@@ -2037,6 +2034,16 @@ function saveEdit(){
   if(!g.cover) queueCovers([g]);
 }
 
+// upcoming games: look on Wikidata about once a week for a more exact release date
+async function refreshReleases(){
+  const gs = db.games.filter(g=>g.wd && ['Backlog','Waiting for patch'].includes(g.status) && !/^\d{4}-\d{2}-\d{2}$/.test(g.release||'') && (!g.relChecked || daysBetween(g.relChecked, todayISO())>=7)).slice(0,50);
+  if(!gs.length) return;
+  try{
+    const ents = await wdEntities([...new Set(gs.map(g=>g.wd))], 'claims'); let changed = false;
+    gs.forEach(g=>{ const r = pickRelease(ents[g.wd]?.claims||{}); if(r && r.length > (g.release==='TBA' ? 0 : (g.release||'').length)){ g.release = r; changed = true; } g.relChecked = todayISO(); });
+    persist(); if(changed && !document.querySelector('dialog[open]')) render();
+  }catch(e){ /* offline: try again next time */ }
+}
 function paintCover(g){ document.querySelectorAll(`[data-cover="${g.id}"]`).forEach(el=>{ el.querySelector('img')?.remove(); if(g.cover) el.insertAdjacentHTML('beforeend',`<img src="${esc(g.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`); }); }
 let coverQueue = [], coverRunning = 0;
 function queueCovers(games){
@@ -2197,10 +2204,11 @@ function renderDashboard(){
   const recRow = g => `<div class="li" style="--inset:93px">${cover(g,'md','',`data-open="${g.id}" style="cursor:pointer"`)}<div class="mid"><div class="title" data-open="${g.id}">${esc(g.title)}</div><div class="meta">${fmtH(g.totalHours)}h total</div><div class="years">${yearChips(g)}</div>
     <div class="row"><button class="btn small tint" data-session="${g.id}">+ Session</button><button class="btn small" data-plushour="${g.id}" title="Log an hour of play today">+1h</button></div></div></div>`;
   $('#view-dashboard').innerHTML = `
-  <div class="page-head"><h1>Home</h1><div class="spacer"></div>${yearSeg(years, sel)}</div>
+  <div class="page-head"><h1>Home</h1></div>
   <div class="grid">
     ${playing.length ? sect(groups.length?7:12, 'Now Playing', 'What you\'re working through', playing.map(nowRow).join(''), {flush:true}) : ''}
     ${groups.length ? sect(playing.length?5:12, 'Recurring Games', 'Hours count per year', groups.map(recRow).join(''), {flush:true}) : ''}
+    <div class="span-12 yearrow">${yearSeg(years, sel)}</div>
     <div class="hero">
       <div style="min-width:0">
         <h1><span class="n">${done.length}</span> games cleared, <span class="n">${fmtH(hours)}</span> hours played${sel==='all'?'':' in '+sel}.</h1>
@@ -2950,29 +2958,49 @@ function sessionsBlock(g){
     <div class="sess">${ses.slice(0,8).map(s=>`<span>${fmtDay(s.d)} · <b>${fmtHM(s.h)}</b><button class="linkbtn" data-delsess="${s.id}" title="Remove this session" aria-label="Remove this session">✕</button></span>`).join('')}${ses.length>8?`<span class="sub">+${ses.length-8} earlier</span>`:''}<button class="btn small primary" data-session="${g.id}">+ Log session</button></div>`;
 }
 // ---------- log-a-session dialog ----------
+// ---------- log a session: which game, when, how long ----------
+let SS = null;
 function openSession(id){
-  const f = $('#sessionForm'), opt = g => `<option value="${g.id}">${esc(g.title)}</option>`;
-  const playing = db.games.filter(g=>g.status==='Playing' && !g.recurring), rec = db.games.filter(g=>g.recurring && g.status!=='Dropped');
-  const rest = db.games.filter(g=>!playing.includes(g) && !rec.includes(g)).sort((a,b)=>a.title.localeCompare(b.title));
-  f.elements.game.innerHTML = [['Now playing',playing],['Recurring',rec],['Other games',rest]].filter(x=>x[1].length)
-    .map(([l,gs])=>`<optgroup label="${l}">${gs.map(opt).join('')}</optgroup>`).join('');
-  if(id) f.elements.game.value = id;
-  f.elements.date.value = todayISO(); f.elements.date.max = todayISO(); f.elements.h.value = '';
-  syncChips(); $('#dlgSession').showModal();
+  const first = id ? byId(id) : (db.games.find(g=>g.status==='Playing' && !g.recurring) || db.games.find(g=>g.recurring && g.status!=='Dropped'));
+  SS = {id:first?.id || '', dateMode:'today', date:todayISO(), h:1, other:!first};
+  $('#dlgSession').showModal(); drawSession();
 }
-function syncChips(){ const v = parseFloat($('#sessionForm').elements.h.value); document.querySelectorAll('#sessChips [data-sessh]').forEach(b=>b.classList.toggle('on', +b.dataset.sessh===v)); }
-$('#sessChips').onclick = e=>{ const b = e.target.closest('[data-sessh]'); if(!b) return; $('#sessionForm').elements.h.value = b.dataset.sessh; syncChips(); };
-$('#sessionForm').elements.h.addEventListener('input', syncChips);
-$('#sessionForm').addEventListener('submit', e=>{
-  e.preventDefault();
-  const f = e.target, g = byId(f.elements.game.value), h = parseFloat(String(f.elements.h.value).replace(',','.')), d = f.elements.date.value || todayISO();
-  if(!g){ toast('Pick a game first'); return; }
-  if(!(h>0)){ toast('How long did you play? Tap a time or type the hours'); return; }
-  if(d > todayISO()){ toast('That date is in the future'); return; }
-  logSession(g, d, h); $('#dlgSession').close();
-  save(`+${fmtHM(h)} ${g.title}${d===todayISO()?'':' on '+fmtDay(d)}`);
-  if($('#dlgDetail').open) openDetail(g.id);
+function drawSession(){
+  const S = SS, quick = [...db.games.filter(g=>g.status==='Playing' && !g.recurring), ...db.games.filter(g=>g.recurring && g.status!=='Dropped')];
+  const sel = byId(S.id), list = sel && !quick.includes(sel) ? [sel, ...quick] : quick;
+  const others = db.games.filter(g=>!quick.includes(g)).sort((a,b)=>a.title.localeCompare(b.title));
+  const chip = (key, v, label) => `<button type="button" class="ad-chip ${S[key]===v ? 'on' : ''}" data-ssset="${key}" data-v="${v}">${label}</button>`;
+  $('#sessBody').innerHTML = `
+    <div class="ad-grp" style="margin-top:4px"><div class="ad-lbl">Game</div><div class="ad-chips">${list.map(g=>`<button type="button" class="ad-chip ad-gchip ${S.id===g.id ? 'on' : ''}" data-ssgame="${g.id}">${cover(g,'xs')}<span>${esc(g.title)}</span></button>`).join('')}<button type="button" class="ad-chip" data-ssother>${S.other ? 'Hide the list' : 'Another game…'}</button></div>
+      ${S.other ? `<select class="ad-input" style="margin-top:8px" data-ssselect aria-label="Another game"><option value="">Pick a game…</option>${others.map(g=>`<option value="${g.id}" ${g.id===S.id ? 'selected' : ''}>${esc(g.title)}</option>`).join('')}</select>` : ''}</div>
+    <div class="ad-grp"><div class="ad-lbl">When</div><div class="ad-chips">${chip('dateMode','today','Today')}${chip('dateMode','yesterday','Yesterday')}${chip('dateMode','pick','Pick a date…')}</div>${S.dateMode==='pick' ? `<input type="date" class="ad-date ad-date-full" data-ssdate value="${S.date}" max="${todayISO()}" aria-label="Date">` : ''}</div>
+    <div class="ad-grp"><div class="ad-lbl">How long</div><div class="ad-card ad-slide" style="--c:var(--accent)"><div class="ad-row" style="padding:0;min-height:0"><span class="ad-big"><b>${fmtHM(S.h)}</b></span><span class="ad-step"><button type="button" data-ssh="-0.25" aria-label="15 minutes less">−</button><button type="button" data-ssh="0.25" aria-label="15 minutes more">+</button></span></div>
+      <div class="ad-chips" style="margin-top:12px">${[[0.5,'30 min'],[1,'1h'],[1.5,'1.5h'],[2,'2h'],[3,'3h'],[4,'4h']].map(([v,l])=>`<button type="button" class="ad-chip sm ${S.h===v ? 'on' : ''}" data-ssquick="${v}">${l}</button>`).join('')}</div></div></div>`;
+}
+$('#dlgSession').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b || !SS) return; const S = SS, d = b.dataset;
+  if(b.id==='sessSave') return saveSession();
+  if(d.ssgame){ S.id = d.ssgame; S.other = false; }
+  else if(d.ssother!==undefined){ S.other = !S.other; }
+  else if(d.ssset){ S[d.ssset] = d.v; }
+  else if(d.ssh){ S.h = Math.max(0.25, Math.round((S.h + (+d.ssh))*4)/4); }
+  else if(d.ssquick){ S.h = +d.ssquick; }
+  else return;
+  drawSession();
 });
+$('#dlgSession').addEventListener('change', e=>{
+  if(!SS) return;
+  if(e.target.dataset.ssselect!==undefined && e.target.value){ SS.id = e.target.value; }
+  if(e.target.dataset.ssdate!==undefined){ SS.date = e.target.value || todayISO(); }
+});
+function saveSession(){
+  const S = SS, g = byId(S.id);
+  if(!g){ toast('Pick a game first'); return; }
+  const d = S.dateMode==='today' ? todayISO() : S.dateMode==='yesterday' ? isoOf(addDays(new Date(), -1)) : (S.date || todayISO());
+  if(d > todayISO()){ toast('That date is in the future'); return; }
+  logSession(g, d, S.h); SS = null; $('#dlgSession').close();
+  save(`+${fmtHM(S.h)} ${g.title}${d===todayISO() ? '' : ' on '+fmtDay(d)}`);
+}
 
 // ---------- journal form ----------
 let editingJ = null;
@@ -3071,29 +3099,22 @@ function autoRefreshShows(){   // shows still airing get their new episodes ever
   Promise.all(stale.map(s=>refreshShow(s,true))).then(r=>{ if(r.some(Boolean) && state.view==='shows') renderShows(); });
 }
 
-function showCard(s){
-  const w = watchedEps(s), t = totalEps(s), pct = t ? w/t : 0, left = mins(s,w,t)/60, pace = paceThisYear(s);
-  let eta = (s.status==='Watching' && pace>0 && w<t) ? new Date(Date.now() + (t-w)/pace*864e5) : null;
-  if(eta && eta.getFullYear() > THIS_YEAR+5) eta = null;   // too far out to be a useful guess
-  const bar = absNum(s)
-    ? `<div class="seasonbar"><div style="--n:1;--p:${pct*100}%" data-tip="${w} of ${t} episodes"><i></i></div></div>`
-    : `<div class="seasonbar">${(s.seasons||[]).map(([se,c])=>{ const st = seasonStart(s,se), done = Math.max(0,Math.min(c,w-st)); return `<div style="--n:${c};--p:${done/c*100}%" data-tip="Season ${se}: ${done}/${c} episodes"><i></i></div>`; }).join('')}</div>`;
-  return `<div class="watch"><div class="poster" data-showedit="${s.id}" style="width:120px">${s.poster?`<img src="${esc(s.poster)}" alt="" loading="lazy">`:''}</div>
-    <div class="body">
-      <div class="tags">${showBadge(s.status)}${rewatchTag(s)}<span>${esc(s.network)}</span>${s.where?`<span>· ${esc(s.where)}</span>`:''}<span class="spacer"></span>${s.rating!=null?score(s.rating):''}</div>
-      <h3 data-showedit="${s.id}" style="cursor:pointer">${esc(s.title)}</h3>
-      <div class="now-ep">${w?`Watched up to <b>${epLabel(s,w)}</b>`:'Not started yet'}${w<t?` · next up: <b>${epLabel(s,w+1)}</b>`:(s.showStatus==='Running'?' · all caught up':' · watched it all')}</div>
-      ${bar}
-      <div class="stats4">
-        <div><div class="k">Progress</div><div class="v">${Math.round(pct*100)}%</div></div>
-        <div><div class="k">Watched</div><div class="v">${fmtH(mins(s,0,w)/60)}h</div></div>
-        <div><div class="k">${s.showStatus==='Running'?'To catch up':'To go'}</div><div class="v">${fmtH(left)}h</div></div>
-        <div><div class="k">${eta?'Done around':'Episodes'}</div><div class="v" ${eta?'data-tip="If you keep watching at this year\'s pace"':''}>${eta?eta.toLocaleDateString('en-GB',{month:'short',year:'numeric'}):`${w} / ${t}`}</div></div>
-      </div>
-      <div class="row-flex">${w<t?`<button class="btn small primary" data-ep="${s.id}" data-n="1">+1 episode</button><button class="btn small" data-ep="${s.id}" data-n="5">+5</button>`:''}<button class="btn small" data-showedit="${s.id}">Update progress</button>${w>=t&&t?`<button class="btn small" data-rewatch="${s.id}">↺ Watch again</button>`:''}${pace>0&&w<t?`<span class="sub" style="font-size:12px">${fmt1(pace*7)} episodes a week this year</span>`:''}</div>
-    </div></div>`;
+// ---------- shows page: watching first, then the numbers, charts and a shelf of the rest ----------
+function showPoster(s, w=64){ return `<div class="poster" style="width:${w}px">${s.poster ? `<img src="${esc(s.poster)}" alt="" loading="lazy">` : ''}</div>`; }
+function showProgress(s, upTo=watchedEps(s)){
+  const w = upTo, t = totalEps(s), pct = t ? w/t : 0;
+  return absNum(s) ? `<div class="seasonbar"><div style="--n:1;--p:${pct*100}%" data-tip="${w} of ${t} episodes"><i></i></div></div>`
+    : `<div class="seasonbar">${(s.seasons||[]).map(([se,c])=>{ const st = seasonStart(s,se), done = Math.max(0, Math.min(c, w-st)); return `<div style="--n:${c};--p:${done/c*100}%" data-tip="Season ${se}: ${done}/${c} episodes"><i></i></div>`; }).join('')}</div>`;
 }
-
+function showRow(s){
+  const w = watchedEps(s), t = totalEps(s), pace = paceThisYear(s), left = mins(s,w,t)/60;
+  return `<div class="li" style="--inset:93px"><div data-showedit="${s.id}" style="cursor:pointer">${showPoster(s)}</div><div class="mid"><div class="title" data-showedit="${s.id}">${esc(s.title)}</div>
+    <div class="meta">${w ? `Up to <b>${epLabel(s,w)}</b>` : 'Not started yet'}${w<t ? ` · next: ${epLabel(s,w+1)}` : (s.showStatus==='Running' ? ' · all caught up' : ' · watched it all')}</div>
+    ${showProgress(s)}
+    <div class="meta">${t ? `${Math.round(w/t*100)}% · ${fmtH(left)}h to go` : ''}${pace>0 && w<t ? ` · ${fmt1(pace*7)} episodes a week` : ''}${s.where ? ' · '+esc(s.where) : ''}</div>
+    <div class="row">${w<t ? `<button class="btn small primary" data-ep="${s.id}" data-n="1">+1 episode</button><button class="btn small" data-ep="${s.id}" data-n="5">+5</button>` : ''}<button class="btn small" data-showedit="${s.id}">Update</button>${w>=t && t ? `<button class="btn small" data-rewatch="${s.id}">↺ Watch again</button>` : ''}</div></div></div>`;
+}
+const showTile = s => `<div class="tile" data-showedit="${s.id}"><div class="poster" style="width:100%">${s.poster ? `<img src="${esc(s.poster)}" alt="" loading="lazy">` : ''}</div><div class="tt">${esc(s.title)}</div><div class="tm">${esc(s.status)}${s.rating!=null ? ' · '+fmt1(s.rating) : ''}</div></div>`;
 function renderShows(){
   autoRefreshShows();
   const shows = db.shows, yr = shows.map(s=>({s, y:yearlyAll(s)}));
@@ -3104,128 +3125,156 @@ function renderShows(){
   const finished = shows.filter(s=>s.status==='Finished' && inYear(yr.find(o=>o.s===s),THIS_YEAR,'eps')>0).length;
   const watching = shows.filter(s=>['Watching','Caught up'].includes(s.status));
   const others = shows.filter(s=>!['Watching','Caught up'].includes(s.status));
-  // hours per year, stacked per show (biggest 4 get their own color, the rest fold into "Other shows")
   const rank = [...yr].sort((a,b)=>sum(b.y.map(r=>r.hours))-sum(a.y.map(r=>r.hours)));
   const series = rank.slice(0,4).map((o,i)=>({name:o.s.title, color:SHOW_COLORS[i], of:y=>inYear(o,y,'hours')}));
   if(rank.length>4) series.push({name:'Other shows', color:'--muted', of:y=>sum(rank.slice(4).map(o=>inYear(o,y,'hours')))});
   const yData = years.map(y=>{ const parts = series.map(se=>({value:se.of(y), color:se.color})), v = Math.round(sum(parts.map(p=>p.value)));
     return {label:y, value:v, show:v+'h', parts, tip:`<b>${y}${y===THIS_YEAR?' (so far)':''}</b>${v} hours of TV${series.map(se=>se.of(y)?`<br>${esc(se.name)}: ${Math.round(se.of(y))}h`:'').join('')}`}; });
   const perShow = yr.map(o=>({s:o.s, h:inYear(o,THIS_YEAR,'hours'), e:inYear(o,THIS_YEAR,'eps')})).filter(x=>x.h>0).sort((a,b)=>b.h-a.h);
-  const pMax = Math.max(1,...perShow.map(x=>x.h)), top = perShow[0];
-  const screen = gameH + tvH;
-
+  const top = perShow[0], screen = gameH + tvH, dayN = Math.max(1, (Date.now()-new Date(THIS_YEAR,0,1))/864e5);
   $('#view-shows').innerHTML = `
-  <div class="page-head"><div><h1>Shows</h1><p class="sub">What you're watching. Episode lengths come from TVmaze, so hours are worked out for you.</p></div><div class="spacer"></div>
-    <button class="btn primary" data-addshow>+ Add a show</button></div>
+  <div class="page-head"><h1>Shows</h1><div class="spacer"></div><button class="btn primary" data-addshow>+ Add a show</button></div>
   <div class="grid">
-    <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-      <div class="card kpi"><div class="label">TV hours in ${THIS_YEAR}</div><div class="value">${fmtH(tvH)}<small> h</small></div><div class="foot">≈ ${fmt1(tvH/24)} full days</div></div>
-      <div class="card kpi"><div class="label">Episodes in ${THIS_YEAR}</div><div class="value">${tvE.toLocaleString()}</div><div class="foot">≈ ${fmt1(tvE/Math.max(1,(Date.now()-new Date(THIS_YEAR,0,1))/864e5))} a day</div></div>
-      <div class="card kpi"><div class="label">Shows finished</div><div class="value">${finished}</div><div class="foot">in ${THIS_YEAR}</div></div>
-      <div class="card kpi"><div class="label">Screen time ${THIS_YEAR}</div><div class="value">${fmtH(screen)}<small> h</small></div><div class="foot">games + TV combined</div></div>
+    ${sect(12, 'Watching', watching.length ? 'What you\'re in the middle of' : '', watching.length ? watching.map(showRow).join('') : '<div class="empty">Nothing on the go. Tap <b>+ Add a show</b> to start tracking one.</div>', {flush:true})}
+    <div class="kpis">
+      ${kpi('blue','tv','TV hours', `${fmtH(tvH)}<small>h</small>`, `in ${THIS_YEAR} · ≈ ${fmt1(tvH/24)} days`)}
+      ${kpi('purple','list','Episodes', tvE.toLocaleString(), `in ${THIS_YEAR} · ≈ ${fmt1(tvE/dayN)} a day`)}
+      ${kpi('green','flag','Shows finished', finished, `in ${THIS_YEAR}`)}
+      ${kpi('orange','clock','Screen time', `${fmtH(screen)}<small>h</small>`, `games + TV in ${THIS_YEAR}`)}
     </div>
-    <div class="span-12">${watching.length?`<div class="watch-grid">${watching.map(showCard).join('')}</div>`:'<div class="card empty">Nothing on the go. Add a show to start tracking.</div>'}</div>
-    <div class="card span-7"><h2>Hours of TV per year</h2><p class="card-sub">Worked out from each show's episode lengths</p>
-      <div class="legend">${series.map(se=>`<span><i style="background:${cssVar(se.color)}"></i>${esc(se.name)}</span>`).join('')}</div>
-      ${years.length?columnChart(yData):'<div class="empty">No watch history yet.</div>'}</div>
-    <div class="card span-5"><h2>${THIS_YEAR}: games vs. TV</h2><p class="card-sub">Where your screen time went this year</p>
-      ${screen?`<div class="stack"><div style="flex:${gameH};background:var(--s1)" data-tip="<b>Games</b>${fmtH(gameH)}h"></div><div style="flex:${tvH};background:var(--s2)" data-tip="<b>TV</b>${fmtH(tvH)}h"></div></div>
-      <div class="legend"><span><i style="background:var(--s1)"></i>Games: ${fmtH(gameH)}h (${Math.round(gameH/screen*100)}%)</span><span><i style="background:var(--s2)"></i>TV: ${fmtH(tvH)}h (${Math.round(tvH/screen*100)}%)</span></div>`:'<div class="empty">Nothing logged yet this year.</div>'}
-      <h2 style="margin-top:18px">Per show in ${THIS_YEAR}</h2><p class="card-sub">Hours and episodes</p>
-      ${perShow.map(x=>`<div class="hrow" style="grid-template-columns:130px 1fr 70px" data-tip="<b>${esc(esc(x.s.title))}</b>${x.e} episodes · ${fmt1(x.h)}h"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.s.title)}</span><div class="track"><div class="bar" style="width:${x.h/pMax*100}%;background:var(--accent)"></div></div><span class="n">${fmtH(x.h)}h</span></div>`).join('') || '<div class="empty">—</div>'}
-      ${top?`<div class="fact" style="margin-top:14px;cursor:default"><div><div class="k">Binge of the year</div><div class="v">${esc(top.s.title)}</div><div class="d">${top.e} episodes, ${fmtH(top.h)}h · ${Math.round(top.h/Math.max(tvH,1)*100)}% of your TV time</div></div></div>`:''}
-    </div>
-    ${others.length?`<div class="span-12"><h2 style="margin:8px 0 12px">Finished, paused & planned</h2><div class="watch-grid">${others.map(showCard).join('')}</div></div>`:''}
+    ${sect(7, 'Hours of TV per Year', 'From each show\'s episode lengths', `<div class="legend">${series.map(se=>`<span><i style="background:${cssVar(se.color)}"></i>${esc(se.name)}</span>`).join('')}</div>${years.length ? columnChart(yData) : '<div class="empty">No watch history yet.</div>'}`)}
+    ${sect(5, `${THIS_YEAR}: Games vs TV`, 'Where your screen time went', (screen ? `<div class="stack"><div style="flex:${gameH};background:var(--s1)" data-tip="<b>Games</b>${fmtH(gameH)}h"></div><div style="flex:${tvH};background:var(--s2)" data-tip="<b>TV</b>${fmtH(tvH)}h"></div></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Games ${fmtH(gameH)}h (${Math.round(gameH/screen*100)}%)</span><span><i style="background:var(--s2)"></i>TV ${fmtH(tvH)}h (${Math.round(tvH/screen*100)}%)</span></div>` : '<div class="empty">Nothing logged yet this year.</div>')
+      + (perShow.length ? `<div class="ad-lbl" style="margin-top:18px">Per show</div>${hb2(perShow.map(x=>({k:x.s.title, h:x.h, e:x.e, tip:`<b>${esc(x.s.title)}</b>${x.e} episodes · ${fmt1(x.h)}h`})), 'var(--accent)', r=>`<b>${fmtH(r.h)}h</b> · ${r.e} eps`)}` : '')
+      + (top ? `<p class="sub" style="font-size:13.5px;margin:14px 0 0">📺 Binge of the year: <b style="color:var(--text)">${esc(top.s.title)}</b>, ${top.e} episodes and ${fmtH(top.h)}h (${Math.round(top.h/Math.max(tvH,1)*100)}% of your TV time).</p>` : ''))}
+    ${others.length ? sect(12, 'Finished, Paused & Planned', `${others.length} show${others.length===1?'':'s'}`, `<div class="shelf">${others.map(showTile).join('')}</div>`) : ''}
   </div>`;
 }
 
-// ---------- show dialogs ----------
-function openShowSearch(){ $('#showResults').innerHTML = ''; $('#showSearch').elements.q.value = ''; $('#dlgShowSearch').showModal(); $('#showSearch').elements.q.focus(); }
-$('#showSearch').onsubmit = async e=>{
-  e.preventDefault(); const q = e.target.elements.q.value.trim(); if(!q) return;
-  const box = $('#showResults'); box.innerHTML = '<div class="empty">Searching…</div>';
-  try{
-    const r = await (await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q))).json();
-    box.innerHTML = r.length ? r.slice(0,12).map(({show:s})=>`<button type="button" data-showpick="${s.id}"><div class="poster" style="width:100%">${s.image?`<img src="${esc(s.image.medium)}" alt="">`:''}</div><small><b>${esc(s.name)}</b><br>${esc((s.premiered||'').slice(0,4))}${(s.network||s.webChannel)?' · '+esc((s.network||s.webChannel).name):''}</small></button>`).join('') : '<div class="empty">No shows found. Try another spelling.</div>';
-  }catch(err){ box.innerHTML = '<div class="empty">Couldn\'t reach TVmaze. Are you online?</div>'; }
-};
+// ---------- add a show: live search on TVmaze ----------
+function openShowSearch(){ $('#showResults').innerHTML = '<p class="sub ad-tip">Type at least two letters.</p>'; $('#showQ').value = ''; $('#dlgShowSearch').showModal(); $('#showQ').focus(); }
+let showSeq = 0, showTimer = null;
+$('#showQ').addEventListener('input', ()=>{
+  const q = $('#showQ').value.trim(), seq = ++showSeq; clearTimeout(showTimer);
+  if(q.length<2){ $('#showResults').innerHTML = '<p class="sub ad-tip">Type at least two letters.</p>'; return; }
+  const mine = db.shows.filter(s=>norm(s.title).includes(norm(q))).slice(0,3);
+  const mineHtml = mine.length ? `<div class="ad-lbl">Already on your list</div>${mine.map(s=>`<button type="button" class="ad-hit" data-showown="${s.id}">${showPoster(s,44)}<span><b>${esc(s.title)}</b><small>${esc(s.status)}</small></span></button>`).join('')}<div class="ad-lbl">New show</div>` : '';
+  $('#showResults').innerHTML = mineHtml + '<p class="sub ad-tip">Searching…</p>';
+  showTimer = setTimeout(async ()=>{
+    try{
+      const r = await (await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q))).json(); if(seq!==showSeq) return;
+      $('#showResults').innerHTML = mineHtml + (r.length ? r.slice(0,10).map(({show:s})=>`<button type="button" class="ad-hit" data-showpick="${s.id}"><div class="poster" style="width:44px">${s.image ? `<img src="${esc(s.image.medium)}" alt="">` : ''}</div><span><b>${esc(s.name)}</b><small>${esc([(s.premiered||'').slice(0,4), (s.network||s.webChannel||{}).name, s.status==='Running' ? 'still airing' : ''].filter(Boolean).join(' · '))}</small></span></button>`).join('') : '<p class="sub ad-tip">No shows found. Try another spelling.</p>');
+    }catch(e){ if(seq===showSeq) $('#showResults').innerHTML = mineHtml + '<p class="sub ad-tip">Couldn\'t reach TVmaze. Are you online?</p>'; }
+  }, 350);
+});
+$('#showQ').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#showResults [data-showpick], #showResults [data-showown]')?.click(); } });
+$('#showResults').addEventListener('click', e=>{ const o = e.target.closest('[data-showown]'); if(o){ $('#dlgShowSearch').close(); openShow(o.dataset.showown); } });
 async function addShowFromTvmaze(id){
   if(db.shows.some(s=>s.tvmazeId===id)){ toast('That show is already on your list'); return; }
   toast('Fetching episodes…');
   try{
     const s = {id:uid('s'), ...(await tvmazeShow(id)), status:'Plan to watch', rating:null, notes:'', where:'', log:[]};
-    db.shows.push(s); $('#dlgShowSearch').close(); save(`Added ${s.title}`); openShow(s.id);
+    db.shows.push(s); $('#dlgShowSearch').close(); save(`Added ${s.title}`); setTimeout(()=>openShow(s.id), 260);
   }catch(e){ toast('Couldn\'t reach TVmaze. Are you online?'); }
 }
-let editingShow = null;
-const logRow = (y,up) => `<tr><td><input type="number" step="1" data-k="year" value="${y??''}"></td><td><input type="number" min="0" step="1" data-k="upTo" value="${up??''}"></td><td class="hrs sub"></td><td><button type="button" class="btn small" data-rmrow title="Remove">✕</button></td></tr>`;
-function readLogRows(){ return [...$('#logRows').rows].map(r=>({year:parseInt(r.querySelector('[data-k=year]').value), upTo:parseInt(r.querySelector('[data-k=upTo]').value)})).filter(l=>l.year>1900 && l.upTo>=0); }
-function updateLogHours(){
-  const s = showById(editingShow), y = yearly({...s, log:readLogRows()});
-  [...$('#logRows').rows].forEach(r=>{ const yr = parseInt(r.querySelector('[data-k=year]').value), row = y.find(x=>x.year===yr);
-    const up = parseInt(r.querySelector('[data-k=upTo]').value);
-    r.querySelector('.hrs').textContent = row ? `${fmt1(row.hours)}h · ${row.eps} eps${up>0?' · up to '+epLabel(s,Math.min(up,totalEps(s))):''}` : ''; });
-}
-function progAbs(){
-  const s = showById(editingShow), f = $('#showForm'), ep = Math.max(0, parseInt(f.elements.ep.value)||0);
-  if(absNum(s)) return Math.min(ep, totalEps(s));
-  const se = +f.elements.season.value, c = (s.seasons.find(x=>x[0]===se)||[0,0])[1];
-  return seasonStart(s,se) + Math.min(ep,c);
-}
-function syncProgHint(){
-  const s = showById(editingShow), a = progAbs(), t = totalEps(s);
-  $('#progHint').innerHTML = `${a?`<b>${epLabel(s,a)}</b> · ${fmtH(mins(s,0,a)/60)}h watched in total`:'Not started'} · ${a<t?`next up: ${epLabel(s,a+1)} · ${fmtH(mins(s,a,t)/60)}h to go`:'all caught up'}<br><span style="opacity:.8">Changing this updates your ${THIS_YEAR} row below.</span>`;
-}
-function progChanged(){
-  const s = showById(editingShow), a = progAbs();
-  const prev = Math.max(0, ...readLogRows().filter(l=>l.year<THIS_YEAR).map(l=>l.upTo));
-  let row = [...$('#logRows').rows].find(r=>parseInt(r.querySelector('[data-k=year]').value)===THIS_YEAR);
-  if(row) row.querySelector('[data-k=upTo]').value = Math.max(a,prev);
-  else if(a>prev) $('#logRows').insertAdjacentHTML('beforeend', logRow(THIS_YEAR,a));
-  updateLogHours(); syncProgHint();
-}
+
+// ---------- show window: where you are, your take and the history, in grouped cards ----------
+let SH = null;
 function openShow(id){
-  const s = showById(id); if(!s) return; editingShow = id;
-  const f = $('#showForm'), w = watchedEps(s), abs = absNum(s);
-  $('#showHero').innerHTML = `<div class="bgimg" style="background-image:url('${esc(s.poster)}')"></div><div class="bgfade"></div><button type="button" class="icon-btn x" data-close>✕</button>
-    <div class="poster" style="width:110px;cursor:default">${s.poster?`<img src="${esc(s.poster)}" alt="">`:''}</div>
-    <div><div class="row-flex">${showBadge(s.status)}<span class="sub">${esc(s.network)}${s.premiered?' · since '+s.premiered.slice(0,4):''} · ${s.showStatus==='Running'?'still airing':'ended'}</span></div>
-      <h2>${esc(s.title)}</h2><div class="sub">${esc((s.genres||[]).join(' · '))}${s.tvRating?` · TVmaze rating ${s.tvRating}`:''} · ${totalEps(s)} episodes · ${fmtH(mins(s,0,totalEps(s))/60)}h total</div></div>`;
-  f.elements.status.innerHTML = SHOW_STATUSES.map(x=>`<option>${x}</option>`).join('');
-  f.elements.rewatch.innerHTML = [0,1,2,3,4,5].map(n=>`<option value="${n}">${n?'↺ '+rewatchLabel(n):'First time'}</option>`).join('');
-  f.elements.rewatch.value = s.rewatch||0;
-  const past = (s.pastRuns||[]).map(r=>sum(yearly(s,r.log).map(y=>y.hours)));
-  $('#pastRunsNote').textContent = past.length ? `This table is for your current watch-through. Earlier watch-throughs: ${past.map(h=>fmtH(h)+'h').join(', ')} (still counted in your stats).` : '';
-  f.elements.status.value = s.status; f.elements.rating.value = s.rating ?? ''; f.elements.notes.value = s.notes||''; f.elements.where.value = s.where||'';
-  $('#progSeasonWrap').classList.toggle('hidden', abs);
-  $('#progEpWrap').firstChild.textContent = abs ? 'Last episode watched (#)' : 'Last episode watched in that season';
-  if(abs) f.elements.ep.value = w;
-  else {
-    f.elements.season.innerHTML = s.seasons.map(([se,c])=>`<option value="${se}">Season ${se} (${c} episodes)</option>`).join('');
-    let n = w, se = s.seasons[0]?.[0]; for(const [x,c] of s.seasons){ se = x; if(n<=c) break; n -= c; }
-    f.elements.season.value = se; f.elements.ep.value = n;
-  }
-  $('#logRows').innerHTML = [...(s.log||[])].sort((a,b)=>a.year-b.year).map(l=>logRow(l.year,l.upTo)).join('');
-  updateLogHours(); syncProgHint();
-  $('#dlgShow').showModal();
+  const s = showById(id); if(!s) return;
+  SH = {id, status:s.status, rating:s.rating ?? null, notes:s.notes||'', where:s.where||'', rewatch:s.rewatch||0, log:(s.log||[]).map(l=>({...l})).sort((a,b)=>a.year-b.year), season:1, ep:0, moreOpen:false};
+  shFromAbs(watchedEps(s));
+  $('#dlgShow').showModal(); drawShow(); $('#dlgShow').scrollTop = 0;
 }
-$('#showForm').elements.season.addEventListener('change', progChanged);
-$('#showForm').elements.ep.addEventListener('input', progChanged);
-$('#logRows').addEventListener('input', updateLogHours);
-$('#logRows').addEventListener('click', e=>{ if(e.target.closest('[data-rmrow]')){ e.target.closest('tr').remove(); updateLogHours(); } });
-$('#logAdd').onclick = ()=>{ const ys = readLogRows().map(l=>l.year); $('#logRows').insertAdjacentHTML('beforeend', logRow(ys.length?Math.max(...ys)+1:THIS_YEAR, '')); };
-$('#showRefresh').onclick = async ()=>{ const s = showById(editingShow); if(await refreshShow(s)){ render(); openShow(s.id); } };
-$('#showDelete').onclick = ()=>{ const s = showById(editingShow); if(!confirm(`Remove “${s.title}” and its watch history?`)) return; const before = structuredClone(db); db.shows = db.shows.filter(x=>x!==s); $('#dlgShow').close(); save('Removed '+s.title, undoTo(before, 'Restored '+s.title)); };
-$('#showForm').addEventListener('submit', e=>{
-  e.preventDefault(); const s = showById(editingShow), f = e.target;
-  const byYear = new Map(); readLogRows().forEach(l=>byYear.set(l.year, Math.max(byYear.get(l.year)||0, l.upTo)));
-  s.log = [...byYear].sort((a,b)=>a[0]-b[0]).map(([year,upTo])=>({year, upTo:Math.min(upTo,totalEps(s))}));
-  const r = f.elements.rating.value;
-  if(r!=='' && (r<0 || r>10)){ toast('Ratings go from 0 to 10'); return; }
-  Object.assign(s, {rewatch:+f.elements.rewatch.value||0, status:f.elements.status.value, rating:r===''?null:Math.round(parseFloat(r)*10)/10, notes:f.elements.notes.value.trim(), where:f.elements.where.value.trim()});
-  if(totalEps(s) && watchedEps(s)>=totalEps(s) && s.status==='Watching') s.status = s.showStatus==='Ended' ? 'Finished' : 'Caught up';
-  $('#dlgShow').close(); save('Saved '+s.title);
+function shAbs(){ const s = showById(SH.id); if(absNum(s)) return Math.max(0, Math.min(SH.ep, totalEps(s))); const c = ((s.seasons||[]).find(x=>x[0]===SH.season)||[0,0])[1]; return seasonStart(s, SH.season) + Math.max(0, Math.min(SH.ep, c)); }
+function shFromAbs(a){
+  const s = showById(SH.id); a = Math.max(0, Math.min(a, totalEps(s)));
+  if(absNum(s) || !(s.seasons||[]).length){ SH.ep = a; return; }
+  let n = a, se = s.seasons[0][0]; for(const [x,c] of s.seasons){ se = x; if(n<=c) break; n -= c; }
+  SH.season = se; SH.ep = n;
+}
+// keep this year's row in the watch history in step with "where are you"
+function shSyncLog(){
+  const a = shAbs(), prev = Math.max(0, ...SH.log.filter(l=>l.year<THIS_YEAR).map(l=>+l.upTo||0));
+  const row = SH.log.find(l=>l.year===THIS_YEAR);
+  if(row) row.upTo = Math.max(a, prev); else if(a>prev){ SH.log.push({year:THIS_YEAR, upTo:a}); SH.log.sort((x,y)=>x.year-y.year); }
+}
+function drawShow(){
+  const S = SH, s = showById(S.id), t = totalEps(s), a = shAbs(), abs = absNum(s);
+  const chip = (key, v, label, untap) => `<button type="button" class="ad-chip ${S[key]===v ? 'on' : ''}" data-shset="${key}" data-v="${esc(v)}" ${untap ? 'data-untap' : ''}>${esc(label||v)}</button>`;
+  const sec = (label, body) => `<section class="dsec"><div class="dh">${label}</div><div class="ad-card dcard">${body}</div></section>`;
+  const seasonCount = abs ? t : ((s.seasons||[]).find(x=>x[0]===S.season)||[0,0])[1];
+  const y = yearly({...s, log:S.log}), past = (s.pastRuns||[]).map(r=>sum(yearly(s,r.log).map(x=>x.hours)));
+  let h = `${s.poster ? `<div class="dglow" aria-hidden="true"><i style="background-image:url('${esc(s.poster)}')"></i></div>` : ''}
+    <div class="dtop">${showPoster(s, 100)}<div class="dtt"><h2>${esc(s.title)}</h2><div class="sub">${esc([s.network, s.premiered ? 'since '+s.premiered.slice(0,4) : '', s.showStatus==='Running' ? 'still airing' : 'ended'].filter(Boolean).join(' · '))}</div>
+      <div class="dbadges">${showBadge(s.status)}${rewatchTag(s)}</div>
+      <div class="dacts">${a<t ? '<button type="button" class="btn primary" data-shep="1">+1 episode</button><button type="button" class="btn tint" data-shep="5">+5</button>' : ''}</div></div></div>
+    <div class="dstrip">
+      <div><div class="k">Progress</div><div class="v">${t ? Math.round(a/t*100) : 0}%</div><div class="f">${a} of ${t} episodes</div></div>
+      <div><div class="k">Watched</div><div class="v">${fmtH(mins(s,0,a)/60)}h</div><div class="f">${S.rewatch ? rewatchLabel(S.rewatch).toLowerCase() : 'so far'}</div></div>
+      <div><div class="k">${s.showStatus==='Running' ? 'To catch up' : 'To go'}</div><div class="v">${fmtH(mins(s,a,t)/60)}h</div><div class="f">${t-a} episodes</div></div>
+      <div><div class="k">Whole show</div><div class="v">${fmtH(mins(s,0,t)/60)}h</div><div class="f">${esc((s.genres||[])[0] || 'in total')}</div></div>
+      ${s.tvRating ? `<div><div class="k">TVmaze</div><div class="v">${s.tvRating}</div><div class="f">rating</div></div>` : ''}
+    </div>`;
+  h += sec('Where are you?', `${abs || !(s.seasons||[]).length ? '' : `<div class="ad-chips" style="margin-bottom:10px">${s.seasons.map(([se])=>`<button type="button" class="ad-chip sm ${S.season===se ? 'on' : ''}" data-shseason="${se}">Season ${se}</button>`).join('')}</div>`}
+    <div class="ad-row" style="padding:0"><span>${abs ? 'Last episode watched' : `Last episode of season ${S.season}`}<small class="sub" style="display:block">${abs ? `${t} episodes` : `${seasonCount} episodes`}</small></span><span class="ad-step"><button type="button" data-shstep="-1" aria-label="One episode back">−</button><input type="number" inputmode="numeric" min="0" max="${seasonCount}" data-shin="ep" value="${S.ep}" aria-label="Episode"><button type="button" data-shstep="1" aria-label="One episode more">+</button></span></div>
+    ${showProgress(s, a)}
+    <p class="sub dmeta" style="margin-top:8px">${a ? `<b style="color:var(--text)">${epLabel(s,a)}</b> · ` : 'Not started · '}${a<t ? `next up: ${epLabel(s,a+1)}` : 'all caught up'}</p>`);
+  h += sec('Status', `<div class="ad-chips">${SHOW_STATUSES.map(x=>chip('status', x)).join('')}</div>`);
+  if(S.rating==null) h += `<section class="dsec"><div class="dh">Your rating</div><button type="button" class="ad-addval" data-shval>+ Add a rating</button></section>`;
+  else { const w = ratingWord(S.rating); h += `<section class="dsec"><div class="dh">Your rating<button type="button" class="ad-clear" data-shclear>Remove</button></div><div class="ad-card ad-slide" style="--c:${w[1]}"><div class="ad-big"><b data-shvalt>${fmt1(S.rating)}</b><span data-shword>${w[0]}</span></div><input type="range" min="0" max="10" step="0.1" value="${S.rating}" data-shrange aria-label="Your rating"><div class="ad-ends"><span>0</span><span>10</span></div></div></section>`; }
+  const WHERE = ['Netflix','Crunchyroll','Disney+','Prime Video','HBO Max','Apple TV+'];
+  h += sec('Where you watch it', `<div class="ad-chips">${[...WHERE, ...(S.where && !WHERE.includes(S.where) ? [S.where] : [])].map(x=>chip('where', x, x, true)).join('')}<button type="button" class="ad-chip" data-shother>Other…</button></div>`);
+  h += sec('Notes', `<textarea class="ad-input" rows="3" data-shin="notes" placeholder="What do you think of it so far?">${esc(S.notes)}</textarea>`);
+  const hist = S.log.map((l,i)=>{ const r = y.find(x=>x.year===l.year); return `<div class="ad-row"><span>${l.year}<small class="sub" style="display:block">${r ? `${fmt1(r.hours)}h · ${r.eps} eps` : ''}${+l.upTo ? ' · up to '+epLabel(s, Math.min(+l.upTo, t)) : ''}</small></span><span class="ad-step"><button type="button" data-shlog="${i}" data-d="-1" aria-label="One episode less">−</button><input type="number" inputmode="numeric" min="0" data-shlogin="${i}" value="${l.upTo}" aria-label="Up to episode in ${l.year}"><button type="button" data-shlog="${i}" data-d="1" aria-label="One episode more">+</button><button type="button" class="ad-x" data-shrmlog="${i}" aria-label="Remove ${l.year}">✕</button></span></div>`; }).join('');
+  h += `<section class="dsec"><details class="ad-more"${S.moreOpen ? ' open' : ''}><summary>Watch history per year</summary><p class="sub" style="font-size:12.5px;margin:4px 0 6px">For each year: the episode you had reached by the end of it. Hours per year are worked out from this.${past.length ? ` Earlier watch-throughs: ${past.map(x=>fmtH(x)+'h').join(', ')} (still counted in your stats).` : ''}</p>${hist}
+    <div class="ad-row"><button type="button" class="ad-plain" style="padding:0" data-shaddlog>+ Add a year</button></div>
+    <div class="ad-mrow"><div class="ad-lbl">Watch-through</div><div class="ad-chips">${[0,1,2,3].map(n=>`<button type="button" class="ad-chip sm ${S.rewatch===n ? 'on' : ''}" data-shrew="${n}">${n ? '↺ '+rewatchLabel(n) : 'First time'}</button>`).join('')}</div></div></details></section>`;
+  h += `<section class="dsec dactlist"><div class="ad-card"><button type="button" data-shrefresh>↻ Update episodes from TVmaze</button>${a>=t && t ? '<button type="button" data-shrewatch>↺ Watch it again</button>' : ''}</div><div class="ad-card" style="margin-top:12px"><button type="button" class="del" data-shdel>🗑 Remove from my list</button></div></section>`;
+  $('#showBody').innerHTML = h;
+}
+function showRedraw(){ const sc = $('#dlgShow').scrollTop; drawShow(); $('#dlgShow').scrollTop = sc; }
+$('#dlgShow').addEventListener('input', e=>{
+  const t = e.target, S = SH; if(!S) return;
+  if(t.dataset.shin==='notes'){ S.notes = t.value; return; }
+  if(t.dataset.shrange!==undefined){ S.rating = +t.value; const w = ratingWord(S.rating); $('#dlgShow [data-shvalt]').textContent = fmt1(S.rating); $('#dlgShow [data-shword]').textContent = w[0]; t.closest('.ad-slide')?.style.setProperty('--c', w[1]); }
 });
+$('#dlgShow').addEventListener('change', e=>{
+  const t = e.target, S = SH; if(!S) return;
+  if(t.dataset.shin==='ep'){ S.ep = Math.max(0, Math.min(+t.max||9999, parseInt(t.value)||0)); shSyncLog(); showRedraw(); }
+  if(t.dataset.shlogin){ S.log[+t.dataset.shlogin].upTo = Math.max(0, parseInt(t.value)||0); showRedraw(); }
+});
+$('#dlgShow').addEventListener('toggle', e=>{ if(e.target.classList?.contains('ad-more') && SH) SH.moreOpen = e.target.open; }, true);
+$('#dlgShow').addEventListener('click', async e=>{
+  const b = e.target.closest('button'); if(!b || !SH) return; const S = SH, d = b.dataset, s = showById(S.id);
+  if(b.id==='showSave') return saveShow();
+  if(d.close!==undefined) return;
+  if(d.shrefresh!==undefined){ if(await refreshShow(s)){ render(); openShow(s.id); } return; }
+  if(d.shrewatch!==undefined){ SH = null; $('#dlgShow').close(); startRewatch(s); return; }
+  if(d.shdel!==undefined){ if(!confirm(`Remove “${s.title}” and its watch history?`)) return; const before = structuredClone(db); db.shows = db.shows.filter(x=>x!==s); SH = null; $('#dlgShow').close(); save('Removed '+s.title, undoTo(before, 'Restored '+s.title)); return; }
+  $('#dlgShow').dataset.dirty = '1';
+  if(d.shep){ shFromAbs(shAbs() + (+d.shep)); shSyncLog(); return showRedraw(); }
+  if(d.shstep){ shFromAbs(shAbs() + (+d.shstep)); shSyncLog(); return showRedraw(); }
+  if(d.shseason){ S.season = +d.shseason; S.ep = 0; shSyncLog(); return showRedraw(); }
+  if(d.shset){ S[d.shset] = d.untap!==undefined && S[d.shset]===d.v ? '' : d.v; return showRedraw(); }
+  if(d.shval!==undefined){ S.rating = 8; return showRedraw(); }
+  if(d.shclear!==undefined){ S.rating = null; return showRedraw(); }
+  if(d.shother!==undefined){ const p = (prompt('Where do you watch it?', S.where)||'').trim(); if(p){ S.where = p; showRedraw(); } return; }
+  if(d.shlog){ const l = S.log[+d.shlog]; l.upTo = Math.max(0, (parseInt(l.upTo)||0) + (+d.d)); return showRedraw(); }
+  if(d.shrmlog){ S.log.splice(+d.shrmlog, 1); return showRedraw(); }
+  if(d.shaddlog!==undefined){ const ys = S.log.map(l=>l.year); const ny = ys.includes(THIS_YEAR) || !ys.length ? (ys.length ? Math.min(...ys)-1 : THIS_YEAR) : THIS_YEAR; S.log.push({year:ny, upTo:0}); S.log.sort((x,y)=>x.year-y.year); return showRedraw(); }
+  if(d.shrew){ S.rewatch = +d.shrew; return showRedraw(); }
+});
+function saveShow(){
+  const S = SH, s = showById(S.id); if(!s) return;
+  const byYear = new Map(); S.log.forEach(l=>{ const up = Math.max(0, parseInt(l.upTo)||0); if(l.year>1900) byYear.set(l.year, Math.max(byYear.get(l.year)||0, up)); });
+  s.log = [...byYear].sort((a,b)=>a[0]-b[0]).map(([year,upTo])=>({year, upTo:Math.min(upTo, totalEps(s))}));
+  Object.assign(s, {status:S.status, rating:S.rating==null ? null : Math.round(S.rating*10)/10, notes:String(S.notes||'').trim(), where:String(S.where||'').trim(), rewatch:S.rewatch||0});
+  const w = watchedEps(s), t = totalEps(s);
+  if(t && w>=t && s.status==='Watching') s.status = s.showStatus==='Ended' ? 'Finished' : 'Caught up';
+  if(w>0 && w<t && s.status==='Plan to watch') s.status = 'Watching';
+  SH = null; $('#dlgShow').close(); save('Saved '+s.title);
+}
 
 // ---------- sync between devices: one JSON file in a secret GitHub gist ----------
 const GIST_FILE = 'backlog-data.json';
@@ -3830,6 +3879,7 @@ $('#logo').addEventListener('click', e=>{ if(state.view==='dashboard'){ e.preven
 route();
 queueCovers(db.games.filter(g=>!g.cover && !g.coverTried));
 setTimeout(()=>queueMeta(db.games.filter(g=>!g.metaTried)), 4000);
+setTimeout(refreshReleases, 7000);
 </script>
 </body>
 </html>
